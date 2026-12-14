@@ -1,0 +1,17 @@
+# dependencies and caches (none are needed to build this site)
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+
+# local environment / platform files
+.env
+.env.*
+.vercel/
+.DS_Store
+Thumbs.db
+*.log
+
+# generated locally, not deployed (public/ IS committed: it is what Vercel serves)
+dist/
+qa/
