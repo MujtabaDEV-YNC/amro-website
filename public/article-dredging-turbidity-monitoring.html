@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real-time turbidity monitoring during dredging | AMRO News</title>
+<meta name="description" content="Why dredging projects monitor turbidity in real time at several locations, how a monitoring network is set up, and how live data protects the environment and keeps works on schedule.">
+<meta name="theme-color" content="#04121f">
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("static/fonts/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("static/fonts/Inter-Medium.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("static/fonts/Inter-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Inter Display"; font-weight: 600; font-display: swap; src: url("static/fonts/InterDisplay-SemiBold.woff") format("woff"); }
+/* AMRO inner pages (projects, articles): same tokens as the homepage, no 3D. */
+:root {
+  --navy-950: #04121f; --navy-900: #071c30; --navy-800: #0c2a45; --ocean-600: #1b5a86; --cyan-400: #5fd6cf; --cyan-300: #93e6df; --yellow: #f2c230;
+  --ink: #ffffff; --ink-2: rgba(234, 243, 248, .86); --ink-3: rgba(214, 229, 238, .66);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; --display: "Inter Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --pad: clamp(20px, 3.4vw, 64px); --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--navy-950); }
+body { font: 400 16px/1.65 var(--font); color: var(--ink-2); -webkit-font-smoothing: antialiased; }
+a { color: var(--cyan-300); }
+img { max-width: 100%; display: block; }
+
+.pg-head { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 74px; padding: 0 var(--pad); background: rgba(4, 18, 31, .92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.pg-logo { display: block; width: 130px; height: 40px; }
+.pg-logo span { display: block; width: 100%; height: 100%; background: #fff; -webkit-mask: var(--amro-logo) left center / contain no-repeat; mask: var(--amro-logo) left center / contain no-repeat; }
+.pg-back, .pg-cta { display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--font); color: var(--ink-2); text-decoration: none; }
+.pg-back svg, .pg-cta svg { width: 14px; height: 14px; }
+.pg-back:hover { color: #fff; }
+.pg-cta { padding: 12px 18px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; color: #fff; }
+.pg-cta:hover { background: #fff; color: var(--navy-950); }
+.amro-embed .pg-head { display: none; }
+.pg-crumb { display: none; }
+.amro-embed .pg-crumb { display: inline-flex; margin-bottom: 26px; }
+
+.pg-hero { padding: clamp(70px, 12vh, 130px) var(--pad) clamp(40px, 6vh, 70px); max-width: 1500px; margin: 0 auto; }
+.kicker { margin: 0 0 18px; font: 600 12px/1 var(--font); letter-spacing: .22em; text-transform: uppercase; color: var(--cyan-300); }
+h1 { margin: 0 0 22px; font: 600 clamp(34px, 4vw, 66px)/1.04 var(--display); letter-spacing: -.03em; color: #fff; max-width: 20ch; }
+.pg-hero p.lead { margin: 0; max-width: 62ch; font-size: clamp(16px, 1.15vw, 19px); color: var(--ink-2); }
+
+/* projects page */
+.prj-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.prj-filter button { font: 500 14px/1 var(--font); color: var(--ink-2); background: none; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; padding: 11px 18px; cursor: pointer; }
+.prj-filter button[aria-pressed="true"] { background: #fff; color: var(--navy-950); border-color: #fff; }
+.prj-group { max-width: 1500px; margin: 0 auto; padding: 0 var(--pad) clamp(60px, 9vh, 100px); }
+.prj-group[hidden] { display: none; }
+.prj-group__head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 26px 0; border-top: 1px solid rgba(255, 255, 255, .14); margin-bottom: 26px; }
+.prj-group__head h2 { margin: 0; font: 600 clamp(24px, 2vw, 34px)/1.1 var(--display); color: #fff; letter-spacing: -.02em; }
+.prj-group__head span { font: 600 12px/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
+.prj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 32px); }
+.prj-card { display: flex; flex-direction: column; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .08); border-radius: 4px; overflow: hidden; }
+.prj-card figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+.prj-card figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.prj-card:hover figure img { transform: scale(1.04); }
+.prj-card__body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.prj-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 12px; font: 600 11px/1.3 var(--font); letter-spacing: .14em; text-transform: uppercase; }
+.prj-meta .cat { color: var(--yellow); } .prj-meta .loc { color: var(--ink-3); }
+.prj-card h3 { margin: 0 0 10px; font: 600 21px/1.2 var(--display); color: #fff; }
+.prj-card p { margin: 0 0 18px; font-size: 15px; color: var(--ink-3); }
+.prj-card .work { font-size: 14px; color: var(--ink-2); margin-bottom: 20px; }
+.prj-card .work b { display: block; font: 600 11px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan-300); margin-bottom: 6px; }
+.prj-card a { margin-top: auto; font: 500 14px/1 var(--font); color: #fff; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.prj-card a svg { width: 14px; height: 14px; }
+.pg-contact { max-width: 1500px; margin: 0 auto clamp(60px, 10vh, 120px); padding: clamp(36px, 5vw, 64px) var(--pad); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; border-top: 1px solid rgba(255, 255, 255, .14); }
+.pg-contact h2 { margin: 0 0 8px; font: 600 clamp(24px, 2.2vw, 38px)/1.1 var(--display); color: #fff; }
+.pg-contact p { margin: 0; color: var(--ink-3); }
+.pg-contact .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font: 600 15px/1 var(--font); text-decoration: none; }
+.btn--light { background: #fff; color: var(--navy-950); } .btn--line { border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
+.prj-note { max-width: 1500px; margin: -40px auto 60px; padding: 0 var(--pad); font-size: 13px; color: var(--ink-3); }
+
+/* article page */
+.art { max-width: 820px; margin: 0 auto; padding: clamp(60px, 10vh, 110px) var(--pad) 40px; }
+.art .meta { display: flex; gap: 16px; margin: 0 0 18px; font: 600 12px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); }
+.art .meta time { color: var(--ink-3); }
+.art h1 { max-width: none; font-size: clamp(32px, 3.4vw, 54px); }
+.art .intro { font-size: clamp(17px, 1.3vw, 20px); color: var(--ink); margin: 0 0 34px; }
+.art figure.cover { margin: 0 0 40px; border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 9; }
+.art figure.cover img { width: 100%; height: 100%; object-fit: cover; }
+.art h2 { margin: 44px 0 14px; font: 600 clamp(22px, 1.8vw, 30px)/1.2 var(--display); color: #fff; letter-spacing: -.015em; }
+.art h3 { margin: 28px 0 10px; font: 600 18px/1.3 var(--font); color: #fff; }
+.art p, .art li { color: var(--ink-2); }
+.art ul { padding-left: 20px; } .art li { margin-bottom: 8px; }
+.art .callout { margin: 34px 0; padding: 22px 24px; border-left: 3px solid var(--yellow); background: rgba(255, 255, 255, .04); }
+.art .callout p { margin: 0; }
+.art table { width: 100%; border-collapse: collapse; margin: 18px 0 30px; font-size: 14.5px; }
+.art th, .art td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.art th { font: 600 12px/1.3 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-300); }
+.chart { margin: 30px 0 40px; padding: 22px; background: #f4f6f7; border-radius: 6px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart figcaption { margin-top: 12px; font-size: 13px; color: #36505f; }
+.art-more { max-width: 820px; margin: 0 auto 90px; padding: 30px var(--pad) 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.art-more h2 { font: 600 13px/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 16px; }
+.art-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.art-more a { color: #fff; text-decoration: none; font: 500 17px/1.35 var(--display); }
+.art-more a:hover { color: var(--cyan-300); }
+
+.pg-foot { padding: 30px var(--pad); border-top: 1px solid rgba(255, 255, 255, .08); display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; font-size: 13px; color: var(--ink-3); }
+.pg-foot a { color: var(--ink-2); text-decoration: none; }
+
+@media (max-width: 1000px) { .prj-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .prj-grid { grid-template-columns: 1fr; } .pg-contact { grid-template-columns: 1fr; }
+  .pg-head { height: 64px; } .pg-logo { width: 110px; } .pg-cta { display: none; }
+  .art th, .art td { padding: 8px 6px; font-size: 13px; }
+}
+@media (max-width: 760px) { .chart { overflow-x: auto; padding: 14px; } .chart svg { min-width: 760px; } }
+
+:root { --amro-logo: url("static/img/amro-logo-white.png"); }
+</style>
+<script>if (/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.classList.add('amro-embed');</script>
+
+</head>
+<body>
+<header class="pg-head">
+  <a class="pg-logo" href="index.html" data-keep-embed aria-label="AMRO Marine | Environment, home"><span aria-hidden="true"></span></a>
+  <a class="pg-back" href="index.html" data-keep-embed><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Back to home</a>
+  <a class="pg-cta" href="index.html#ch-14" data-keep-embed>Contact us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</header>
+
+<main>
+<article class="art">
+<a class="pg-back pg-crumb" href="index.html#ch-13" data-keep-embed><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Back to News</a>
+<p class="meta"><span>Environmental Monitoring</span><time datetime="2026-12">December 2026</time></p>
+<h1>Real-time turbidity monitoring during dredging</h1>
+<p class="intro">Dredging moves sediment, and sediment clouds the water. Real-time turbidity monitoring at several locations lets a project prove compliance, protect sensitive habitats and react within minutes instead of days.</p>
+<figure class="cover"><img src="static/img/ch/turbidity-amro.webp" alt="Turbidity monitoring buoys at the AMRO facility" decoding="async"></figure>
+<h2>Why turbidity matters</h2>
+<p>Turbidity is a measure of how cloudy water is, caused by fine particles held in suspension. It is usually reported in NTU or FNU. During dredging and reclamation, sediment plumes can spread well beyond the work area. High turbidity reduces light for seagrass and coral, can smother sensitive habitats and can affect water intakes for desalination and cooling plants. For these reasons, environmental permits often set turbidity limits, typically relative to natural background levels.</p>
+<h2>Why one sensor is not enough</h2>
+<p>Turbidity changes with tides, currents, wind and natural events, not only with dredging. A single sensor cannot tell whether a rise is caused by the works or by the weather. A useful network therefore measures at several locations:</p>
+<ul>
+<li><strong>Reference stations</strong> away from the works, to record natural background conditions.</li>
+<li><strong>Compliance stations</strong> at the boundary of the permitted mixing zone, where limits apply.</li>
+<li><strong>Sensitive receptor stations</strong> close to habitats or intakes that must be protected.</li>
+</ul>
+<p>Comparing these stations side by side shows whether a plume is coming from the works, and how far it is travelling.</p>
+<h2>From monthly samples to live data</h2>
+<p>Traditional water sampling gives a snapshot that may be days old by the time results arrive. Real-time monitoring uses buoy-mounted or fixed sondes that measure continuously and send data over GSM or satellite telemetry to a secure online dashboard. The project team sees every station on one screen, with clear trends and automatic alerts.</p>
+<h3>What makes a reliable turbidity station</h3>
+<ul>
+<li>Optical turbidity sensors with automatic wipers, to stop marine growth from fouling the readings.</li>
+<li>Additional parameters where needed, such as dissolved oxygen, temperature, salinity and depth.</li>
+<li>Stable, visible buoys that survive working-site traffic, correctly moored and marked.</li>
+<li>Solar power and battery capacity for continuous operation.</li>
+<li>Regular servicing, cleaning and calibration so the data can be trusted.</li>
+</ul>
+<h2>Turning alerts into action</h2>
+<p>Live data is only valuable if it leads to action. Most projects agree trigger levels in advance: an early warning level that prompts closer attention, and a limit level that requires a response. Responses can include adjusting the dredging rate or method, relocating equipment, or deploying and repositioning silt curtains. Because the data arrives within minutes, the project can correct course quickly, protecting the environment while avoiding unnecessary stoppages.</p>
+<div class="callout"><p>Real-time monitoring turns compliance from a report written after the event into a tool used during the works, giving regulators, contractors and owners the same trusted picture.</p></div>
+<h2>How AMRO supports dredging projects</h2>
+<p>AMRO designs and builds turbidity monitoring buoys for dredging and reclamation, deploys them alongside silt curtains, and provides the telemetry, dashboards, maintenance and calibration that keep the network reliable for the full duration of the works.</p>
+</article>
+<aside class="art-more"><h2>More from AMRO</h2><ul><li><a href="article-iala-buoyage-region-a.html" data-keep-embed>IALA Maritime Buoyage System — Region A</a></li><li><a href="article-smart-aids-to-navigation.html" data-keep-embed>Smart Aids to Navigation: monitoring, data and technology</a></li></ul></aside>
+</main>
+<footer class="pg-foot"><span>© 2026 AMRO Marine | Environment · United Arab Emirates</span><span><a href="tel:+97172442077">+971 7 244 2077</a> · <a href="mailto:info@amrome.com">info@amrome.com</a></span></footer>
+<script>
+if (document.documentElement.classList.contains('amro-embed')) document.querySelectorAll('a[data-keep-embed]').forEach(function (a) {
+  var u = a.getAttribute('href'), i = u.indexOf('#'), base = i < 0 ? u : u.slice(0, i), hash = i < 0 ? '' : u.slice(i);
+  a.setAttribute('href', base + (base.indexOf('?') < 0 ? '?' : '&') + 'embed=1' + hash);
+});
+</script>
+
+</body>
+</html>

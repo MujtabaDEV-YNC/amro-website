@@ -672,6 +672,98 @@ html, body { margin: 0; background: #04121f; }
 @media (max-width: 1100px) { .ch-svc__wrap { grid-template-columns: 1fr; gap: 24px; } .ch-svc__media { position: sticky; top: 64px; z-index: 4; height: 34vh; order: -1; box-shadow: 0 18px 30px -18px #000; } .svc-empty__n { font-size: 64px !important; } .svc-empty { padding: 22px; } }
 @media (prefers-reduced-motion: reduce) { .svc-img, .svc-img img, .svc-opt span { transition: none; } }
 
+/* ================================================================= client handoff changes (Dec 2026) */
+/* header: dropdowns also open on click / tap (not only hover) */
+.amro-nav li.is-open .amro-menu { opacity: 1; visibility: visible; transform: none; }
+.amro-nav li.is-open button { color: #fff; } .amro-nav li.is-open button::after { transform: scaleX(1); }
+.amro-drawer .drawer-group > span { display: block; color: var(--ink-3); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.amro-drawer .drawer-group ul { margin-top: 6px; } .amro-drawer .drawer-group li { padding: 10px 0 10px 14px; font-size: 15px; border-bottom: 0; }
+
+/* 03 marine infrastructure: plain vertical stack, no pinning, no sideways movement */
+.ch-infra { height: auto; padding: clamp(90px, 13vh, 150px) 0 clamp(60px, 9vh, 110px); }
+.ch-infra__pin { position: static; height: auto; overflow: visible; display: block; padding-top: 0; }
+.ch-infra__head { max-width: 1500px; margin: 0 auto; }
+.track.track--stack { flex-direction: column; align-items: stretch; width: auto; max-width: 1500px; margin: 0 auto; gap: clamp(56px, 9vh, 110px); padding: clamp(40px, 7vh, 80px) var(--pad) 0; transform: none !important; will-change: auto; }
+.track--stack .pn { height: clamp(320px, 52vh, 560px); width: auto; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important; padding-right: 0; }
+.track--stack .pn .pn__media { width: auto !important; order: 1; } .track--stack .pn .pn__text { width: auto; max-width: 440px; order: 2; }
+.track--stack .pn:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) !important; }
+.track--stack .pn:nth-child(even) .pn__media { order: 2; } .track--stack .pn:nth-child(even) .pn__text { order: 1; justify-self: end; }
+
+/* 04 environmental: protection row under the monitoring mosaic */
+.protect { max-width: 1500px; margin: clamp(60px, 10vh, 110px) auto 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 4vw, 70px); align-items: center; }
+.protect__text span { display: block; font: 600 12px/1 var(--font); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan-300); margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(147, 230, 223, .25); }
+.protect__text h3 { margin: 0 0 12px; font: 600 clamp(24px, 2vw, 36px)/1.1 var(--display); color: #fff; letter-spacing: -.02em; }
+.protect__text p { margin: 0; color: var(--ink-3); max-width: 46ch; }
+.protect__media { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; height: clamp(240px, 38vh, 420px); }
+.protect__media img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+
+/* 05 connected intelligence: two separate offerings + Command, Control & Act */
+.offers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+.offers > div { padding: 14px 14px 12px; border: 1px solid rgba(147, 230, 223, .2); border-radius: 4px; font: 400 13px/1.45 var(--font); color: var(--ink-3); background: rgba(4, 18, 31, .35); }
+.offers small { display: block; font: 600 10px/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px; }
+.offers b { display: block; font: 600 14.5px/1.25 var(--font); color: #fff; margin-bottom: 4px; }
+.cca { display: flex; align-items: center; gap: 10px; margin: 16px 0 0 !important; font: 600 12px/1 var(--font) !important; letter-spacing: .2em; text-transform: uppercase; color: var(--cyan-300) !important; }
+.cca i { flex: 0 0 22px; height: 1px; background: rgba(147, 230, 223, .5); }
+.offers-note { margin: 10px 0 0 !important; font-size: 12.5px !important; color: var(--ink-3) !important; }
+.ch-intel .caps { margin-top: 18px; } .ch-intel .caps li { padding: 10px 0; }
+
+/* 09 about: five stats, division lists */
+.about-stats { grid-template-columns: repeat(5, 1fr); }
+.div-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+.div-list li { position: relative; padding-left: 14px; font-size: 14.5px; color: var(--ink-2); }
+.div-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan-300); }
+
+/* 10 presence map: every destination always labelled */
+.pin span { opacity: 1; }
+.pin--l span { left: auto; right: 100%; bottom: auto; top: 50%; transform: translate(-2px, -50%); }
+.pin--r span { left: 100%; bottom: auto; top: 50%; transform: translate(2px, -50%); }
+.pin--b span { bottom: auto; top: 100%; transform: translate(-50%, 4px); }
+.pin--c span { bottom: auto; top: 50%; transform: translate(-50%, -50%); background: rgba(4, 18, 31, .55); color: #fff; letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; }
+.pin--region i { display: none; }
+.pin.is-hq span { color: var(--yellow); font-size: 12.5px; }
+.pin.is-sel span { color: #fff; background: rgba(4, 18, 31, .9); }
+
+/* 11 partners: three capability cards + turnkey chain */
+.part-auth--3 { grid-template-columns: repeat(3, 1fr); margin-top: clamp(50px, 8vh, 84px); }
+.part-turnkey { max-width: 1500px; margin: clamp(44px, 7vh, 72px) auto 0; padding: 0 var(--pad); }
+.part-turnkey__lead { font: 600 clamp(17px, 1.3vw, 21px)/1.35 var(--display) !important; color: var(--navy-900) !important; max-width: 60ch !important; margin-bottom: 18px !important; }
+.part-turnkey ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; counter-reset: tk; }
+.part-turnkey li { counter-increment: tk; padding: 12px 18px; border: 1px solid rgba(7, 28, 48, .16); border-radius: 3px; background: #fff; font: 600 14px/1 var(--font); color: var(--navy-900); }
+.part-turnkey li::before { content: "0" counter(tk); margin-right: 10px; font-size: 11px; letter-spacing: .14em; color: var(--ocean-600); }
+
+/* trusted-by strip: optional logo above each client name (add <img class="logo"> inside the <li>) */
+.amro-trust li { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+.amro-trust li img.logo { height: 40px; width: auto; max-width: 140px; object-fit: contain; }
+
+@media (max-width: 1100px) {
+  .about-stats { grid-template-columns: repeat(3, 1fr); row-gap: 30px; } .about-stats div:nth-child(4) { padding-left: 0; border-left: 0; }
+  .offers { grid-template-columns: 1fr; gap: 8px; } .offers > div { padding: 10px 12px; }
+}
+@media (max-width: 900px) {
+  .track--stack .pn, .track--stack .pn:nth-child(even) { height: auto; grid-template-columns: 1fr !important; }
+  .track--stack .pn .pn__media, .track--stack .pn:nth-child(even) .pn__media { order: -1; height: 44vh; }
+  .track--stack .pn:nth-child(even) .pn__text { justify-self: start; }
+  .protect { grid-template-columns: minmax(0, 1fr); } .protect__media { height: 34vh; }
+  .part-auth--3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .ch-infra { height: auto; }
+  .track--stack .pn { width: auto; } .track--stack .pn .pn__media { width: auto !important; height: 40vh; } .track--stack .pn__text { width: auto; }
+  .about-stats { grid-template-columns: repeat(2, 1fr); } .about-stats div:nth-child(3), .about-stats div:nth-child(5) { padding-left: 0; border-left: 0; } .about-stats div:nth-child(4) { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, .1); }
+  .div-list { grid-template-columns: 1fr; }
+  .ch-intel .offers-note, .ch-intel .sw { display: none; }
+  .pin span, .pin.is-hq span, .pin.is-sel span { display: block; font-size: 9.5px; padding: 3px 5px; }
+  .pin--c span { font-size: 9.5px; }
+}
+.ch-news .news-intro { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-3); }
+.ch-news .news-feature p:not(.news-meta) { color: var(--ink-3); }
+@media (max-height: 900px) and (min-width: 901px) {
+  .ch-intel .caps { display: none; }
+  .ch-intel h2 { font-size: clamp(26px, 2.3vw, 40px); }
+  .ch-intel__pin { padding-top: 72px; }
+}
+@media (max-width: 760px) { .ch .kicker { white-space: normal; line-height: 1.5; } }
+
 .amro-site { --amro-logo: url("static/img/amro-logo-white.png"); }
 /* ?embed=1 : page is shown inside another site (e.g. Odoo iframe) that has its own navbar */
 .amro-embed .amro-header, .amro-embed .amro-drawer { display: none !important; }
@@ -684,10 +776,10 @@ html, body { margin: 0; background: #04121f; }
     <a class="amro-logo" href="#top" aria-label="AMRO Marine | Environment, home"><span aria-hidden="true"></span></a>
     <nav class="amro-nav" aria-label="Primary"><ul>
       <li><button type="button" aria-haspopup="true">Solutions</button><ul class="amro-menu"><li><a href="#ch-2">Aids to Navigation</a></li><li><a href="#ch-3">Environmental Monitoring</a></li><li><a href="#ch-4">Marine Infrastructure</a></li><li class="note">Dedicated pages arrive in the next phase.</li></ul></li>
-      <li><button type="button" aria-haspopup="true">Industries</button><ul class="amro-menu"><li><a href="#ch-7" data-ind-go="0">Ports &amp; Harbours</a></li><li><a href="#ch-7" data-ind-go="1">Oil &amp; Gas</a></li><li><a href="#ch-7" data-ind-go="2">Defense</a></li><li><a href="#ch-7" data-ind-go="3">Environmental</a></li><li><a href="#ch-7" data-ind-go="4">Marinas &amp; Tourism</a></li><li class="note">Dedicated industry pages arrive in the next phase.</li></ul></li>
-      <li><button type="button" aria-haspopup="true">Projects</button><ul class="amro-menu"><li><a href="#ch-8">Featured projects</a></li><li class="note">The full portfolio arrives in the next phase.</li></ul></li>
+      <li><button type="button" aria-haspopup="true">Industries</button><ul class="amro-menu"><li><a href="#ch-7" data-ind-go="0">Oil &amp; Gas</a></li><li><a href="#ch-7" data-ind-go="1">Defence &amp; Critical Infrastructure</a></li><li><a href="#ch-7" data-ind-go="2">Ports &amp; Harbours</a></li><li><a href="#ch-7" data-ind-go="3">Marinas &amp; Waterfronts</a></li><li><a href="#ch-7" data-ind-go="4">Coastal Development</a></li><li><a href="#ch-7" data-ind-go="5">Environmental &amp; Water Resources</a></li></ul></li>
+      <li><button type="button" aria-haspopup="true">Projects</button><ul class="amro-menu"><li><a href="projects.html" data-keep-embed>All projects</a></li><li><a href="#ch-8">Featured projects</a></li></ul></li>
       <li><a class="amro-nav__a" href="#ch-6">Services</a></li>
-      <li><a class="amro-nav__a" href="#ch-5">Software</a></li>
+      <li><button type="button" aria-haspopup="true">Software</button><ul class="amro-menu"><li><a href="https://mesemar.com/en/solar-calculator/" target="_blank" rel="noopener">Solar Calculator</a></li><li><a href="https://obscape.com/portal/login" target="_blank" rel="noopener">Obscape Portal</a></li><li><a href="#ch-5">Environmental Analytics (amroTEK)</a></li><li><a href="#ch-5">Sentinel | ARKSPACE</a></li></ul></li>
       <li><button type="button" aria-haspopup="true">About</button><ul class="amro-menu"><li><a href="#ch-9">About AMRO</a></li><li><a href="#ch-10">Presence</a></li><li><a href="#ch-12">Certifications</a></li><li class="note">The full company page arrives in the next phase.</li></ul></li>
     </ul></nav>
     <a class="amro-contact" href="#ch-14">Contact us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
@@ -695,8 +787,9 @@ html, body { margin: 0; background: #04121f; }
   </header>
   <div class="amro-drawer" id="amro-drawer"><ul>
     <li><a href="#ch-2">Aids to Navigation</a></li><li><a href="#ch-3">Environmental Monitoring</a></li><li><a href="#ch-4">Marine Infrastructure</a></li>
-    <li><a href="#ch-5">Connected Intelligence</a></li><li><a href="#ch-6">Engineering &amp; Services</a></li><li><a href="#ch-7">Industries</a></li><li><a href="#ch-8">Projects</a></li><li><a href="#ch-9">About AMRO</a></li><li><a href="#ch-14">Contact</a></li></ul>
-    <p>Industry, project and company pages arrive in the next phase.</p></div>
+    <li><a href="#ch-5">Connected Intelligence</a></li>
+    <li class="drawer-group"><span>Software</span><ul><li><a href="https://mesemar.com/en/solar-calculator/" target="_blank" rel="noopener">Solar Calculator</a></li><li><a href="https://obscape.com/portal/login" target="_blank" rel="noopener">Obscape Portal</a></li><li><a href="#ch-5">Environmental Analytics (amroTEK)</a></li><li><a href="#ch-5">Sentinel | ARKSPACE</a></li></ul></li><li><a href="#ch-6">Engineering &amp; Services</a></li><li><a href="#ch-7">Industries</a></li><li><a href="projects.html" data-keep-embed>Projects</a></li><li><a href="#ch-13">News</a></li><li><a href="#ch-9">About AMRO</a></li><li><a href="#ch-14">Contact</a></li></ul>
+    <p>Industry and company pages arrive in the next phase.</p></div>
 
   <nav class="amro-rail" data-rail aria-label="Chapters">
     <button type="button" class="rail-now" data-rail-toggle aria-expanded="false" aria-controls="amro-rail-list" aria-label="Chapters"><b data-rail-n>01</b><span><i data-rail-total>13</i></span><em data-rail-name>Marine Ecosystem</em></button>
@@ -705,7 +798,7 @@ html, body { margin: 0; background: #04121f; }
 
   <main id="top">
   <section class="amro-hero-section" data-amro-hero-section aria-label="Interactive AMRO marine ecosystem: select an object to explore it">
-    <span id="ch-2" class="amro-anchor-target" style="top:0"></span><span id="ch-3" class="amro-anchor-target" style="top:100%"></span>
+    <span id="ch-2" class="amro-anchor-target" style="top:0"></span>
     <div class="amro-hero" data-amro-hero tabindex="-1">
       <img class="amro-fallback" src="static/img/poster.webp" alt="Coastal panorama with an offshore platform, a container ship and port cranes, a MET ocean buoy, a beach groyne and an environmental monitoring station." width="1920" height="1080" loading="lazy" decoding="async">
       <canvas data-amro-canvas aria-hidden="true"></canvas>
@@ -753,7 +846,8 @@ html, body { margin: 0; background: #04121f; }
     </div>
   </section>
 
-  <!-- Trusted by (client brief: directly under the hero). Names as text until logo files are supplied. -->
+  <!-- Trusted by (client brief: directly under the hero). Names stay as text until AMRO supplies approved logo files;
+       to add one, put an img tag with class="logo" (file in src/img/logos/, referenced with the img placeholder) before the name inside its <li> (both copies of the list). -->
   <section class="amro-trust" aria-labelledby="trust-t">
     <div class="amro-trust__head">
       <h2 id="trust-t">Trusted by government, ports and energy leaders across the region</h2>
@@ -761,10 +855,43 @@ html, body { margin: 0; background: #04121f; }
     <div class="amro-trust__belt"><ul><li>ADNOC</li><li>NMDC</li><li>Command of Military Works</li><li>Department of Presidential Affairs</li><li>EGA</li><li>DEWA</li><li>NAQAA</li><li>Abu Dhabi Ports</li><li>Safeen</li><li>RAK Ports</li><li>Sharjah Ports</li><li>Saipem</li><li>Archirodon</li><li>Van Oord</li><li>Jan De Nul</li><li>OQ</li><li>Environment Agency – Abu Dhabi</li><li>Smit Lamnalco</li><li>Atlantis The Palm</li></ul><ul aria-hidden="true"><li>ADNOC</li><li>NMDC</li><li>Command of Military Works</li><li>Department of Presidential Affairs</li><li>EGA</li><li>DEWA</li><li>NAQAA</li><li>Abu Dhabi Ports</li><li>Safeen</li><li>RAK Ports</li><li>Sharjah Ports</li><li>Saipem</li><li>Archirodon</li><li>Van Oord</li><li>Jan De Nul</li><li>OQ</li><li>Environment Agency – Abu Dhabi</li><li>Smit Lamnalco</li><li>Atlantis The Palm</li></ul></div>
   </section>
 
-  <!-- 03 continued — the monitoring family (rises out of the underwater scene) -->
-  <section class="ch ch-monitor" data-chapter="3" data-title="MET Ocean Monitoring" aria-labelledby="ch3-t">
+  <!-- 03 — marine infrastructure: vertical scroll (no sideways movement) -->
+  <section class="ch ch-infra" data-light id="ch-4" data-chapter="3" data-title="Marine Infrastructure" aria-labelledby="ch4-t">
+    <div class="ch-infra__pin">
+      <div class="ch-infra__head"><p class="kicker">03 &nbsp;·&nbsp; Marine Infrastructure</p><h2 id="ch4-t">Engineered for the water, installed across the GCC</h2></div>
+      <div class="track track--stack">
+        <article class="pn pn--aton">
+          <div class="pn__media"><img class="a" src="static/img/ch/aton-special-mark.webp" alt="Yellow special-mark buoy at sea" loading="lazy" decoding="async"><img class="b" src="static/img/ch/aton-elastomer-valencia.webp" alt="Red elastomer buoy with lantern in Valencia port" loading="lazy" decoding="async"></div>
+          <div class="pn__text"><span>3.1</span><h3>Aids to Navigation</h3><p>PE, elastomer and steel buoys, beacons and self-contained LED lanterns, fully IALA compliant, from 1.2&nbsp;m to 4&nbsp;m diameter.</p></div>
+        </article>
+        <article class="pn pn--moor">
+          <div class="pn__text"><span>3.2</span><h3>Mooring Systems</h3><p>Mooring buoys from 0.6&nbsp;m to 8&nbsp;m, elastic moorings of 1–7&nbsp;t capacity, open-link chain and fittings from 6 to 48&nbsp;mm, helical and grab anchors, and C30–C40 concrete deadweights.</p></div>
+          <div class="pn__media"><img class="a" src="static/img/ch/mooring-alhamra.webp" alt="Yellow mooring buoy with pick-up float" loading="lazy" decoding="async"><img class="b" src="static/img/ch/bollard-teehead.webp" alt="Tee-head bollards ready for dispatch" loading="lazy" decoding="async"></div>
+        </article>
+        <article class="pn pn--fend">
+          <div class="pn__media"><img class="a" src="static/img/ch/fender-arch-cell.webp" alt="Arch and cell fenders installed on a quay wall" loading="lazy" decoding="async"><img class="b" src="static/img/ch/fender-pneumatic.webp" alt="Pneumatic fender being lifted on a vessel" loading="lazy" decoding="async"></div>
+          <div class="pn__text"><span>3.3</span><h3>Fender Systems</h3><p>Type-approved fixed fenders in line with PIANC: cylindrical, arch and cell. Plus pneumatic fenders to ISO 17357 for ship-to-ship transfers, and foam fenders.</p></div>
+        </article>
+        <article class="pn pn--barrier">
+          <div class="pn__media"><img class="a" src="static/img/ch/barrier-swimline.webp" alt="Swimline demarcation barrier along a beach" loading="lazy" decoding="async"><img class="b" src="static/img/ch/net-jellyfish.webp" alt="Jellyfish net barrier offshore" loading="lazy" decoding="async"><img class="c" src="static/img/ch/barrier-defence.webp" alt="Marine defence barrier with camera" loading="lazy" decoding="async"></div>
+          <div class="pn__text"><span>3.4</span><h3>Marine Barriers &amp; Nets</h3><p>Swimline demarcation, jet-ski and safety barriers, and jellyfish nets for beaches and coastal developments. Modular Marine Defence Barriers protect critical infrastructure.</p></div>
+        </article>
+        <article class="pn pn--pontoon">
+          <div class="pn__media"><img class="a" src="static/img/ch/pontoon-jetski.webp" alt="Modular jet-ski docks in a marina" loading="lazy" decoding="async"><img class="b" src="static/img/ch/marina-pedestal.webp" alt="Marina service pedestal at dusk" loading="lazy" decoding="async"></div>
+          <div class="pn__text"><span>3.5</span><h3>Pontoons &amp; Marinas</h3><p>Modular PE pontoons and jet-ski docks, concrete and marine-grade aluminium pontoons, and marina pedestals from our partner Meqtec.</p></div>
+        </article>
+        <article class="pn pn--offshore">
+          <div class="pn__media"><img class="a" src="static/img/ch/offshore-atex.webp" alt="Explosion-proof navigation lights on an offshore platform" loading="lazy" decoding="async"><img class="b" src="static/img/ch/dredge-floats.webp" alt="Dredging pipe floats stacked at the yard" loading="lazy" decoding="async"></div>
+          <div class="pn__text"><span>3.6</span><h3>Offshore &amp; Dredging</h3><p>ATEX-certified explosion-proof aids to navigation for offshore platforms, and dredging pipe floats.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 — environmental monitoring & protection -->
+  <section class="ch ch-monitor" id="ch-3" data-chapter="4" data-title="Environmental Monitoring &amp; Protection" aria-labelledby="ch3-t">
     <div class="ch-monitor__intro" data-reveal>
-      <p class="kicker">03 &nbsp;·&nbsp; Environmental Monitoring</p>
+      <p class="kicker">04 &nbsp;·&nbsp; Environmental Monitoring &amp; Protection</p>
       <h2 id="ch3-t">Sensing the sea, the coast and the air</h2>
       <p>Complete environmental monitoring for offshore and coastal applications, engineered for reliability, ease of integration and long-term deployment.</p>
     </div>
@@ -777,42 +904,9 @@ html, body { margin: 0; background: #04121f; }
       <figure class="m m--f" data-reveal><img class="" src="static/img/ch/turbidity-amro.webp" alt="Turbidity monitoring buoys at the AMRO facility" loading="lazy" decoding="async"><figcaption><b>Turbidity Buoys</b>Custom-built for dredging, alongside silt curtains.</figcaption></figure>
       <figure class="m m--g" data-reveal><img class="" src="static/img/ch/adcp-seabed.webp" alt="Seabed current profiler frame underwater" loading="lazy" decoding="async"><figcaption><b>Current Monitors</b>Nortek surface and seabed-mounted current profilers.</figcaption></figure>
     </div>
-  </section>
-
-  <!-- 04 — marine infrastructure: horizontal, pinned -->
-  <section class="ch ch-infra" data-light id="ch-4" data-chapter="4" data-title="Marine Infrastructure" data-scene="track" aria-labelledby="ch4-t">
-    <div class="ch-infra__pin">
-      <div class="ch-infra__head"><p class="kicker">04 &nbsp;·&nbsp; Marine Infrastructure</p><h2 id="ch4-t">Engineered for the water, installed across the GCC</h2><div class="progress"><i></i></div></div>
-      <div class="track" data-track>
-        <article class="pn pn--aton">
-          <div class="pn__media"><img class="a" src="static/img/ch/aton-special-mark.webp" alt="Yellow special-mark buoy at sea" loading="lazy" decoding="async"><img class="b" src="static/img/ch/aton-elastomer-valencia.webp" alt="Red elastomer buoy with lantern in Valencia port" loading="lazy" decoding="async"></div>
-          <div class="pn__text"><span>4.1</span><h3>Aids to Navigation</h3><p>PE, elastomer and steel buoys, beacons and self-contained LED lanterns, fully IALA compliant, from 1.2&nbsp;m to 4&nbsp;m diameter.</p></div>
-        </article>
-        <article class="pn pn--moor">
-          <div class="pn__text"><span>4.2</span><h3>Mooring Systems</h3><p>Mooring buoys from 0.6&nbsp;m to 8&nbsp;m, elastic moorings of 1–7&nbsp;t capacity, open-link chain and fittings from 6 to 48&nbsp;mm, helical and grab anchors, and C30–C40 concrete deadweights.</p></div>
-          <div class="pn__media"><img class="a" src="static/img/ch/mooring-alhamra.webp" alt="Yellow mooring buoy with pick-up float" loading="lazy" decoding="async"><img class="b" src="static/img/ch/bollard-teehead.webp" alt="Tee-head bollards ready for dispatch" loading="lazy" decoding="async"></div>
-        </article>
-        <article class="pn pn--fend">
-          <div class="pn__media"><img class="a" src="static/img/ch/fender-arch-cell.webp" alt="Arch and cell fenders installed on a quay wall" loading="lazy" decoding="async"><img class="b" src="static/img/ch/fender-pneumatic.webp" alt="Pneumatic fender being lifted on a vessel" loading="lazy" decoding="async"></div>
-          <div class="pn__text"><span>4.3</span><h3>Fender Systems</h3><p>Type-approved fixed fenders in line with PIANC: cylindrical, arch and cell. Plus pneumatic fenders to ISO 17357 for ship-to-ship transfers, and foam fenders.</p></div>
-        </article>
-        <article class="pn pn--barrier">
-          <div class="pn__media"><img class="a" src="static/img/ch/barrier-swimline.webp" alt="Swimline demarcation barrier along a beach" loading="lazy" decoding="async"><img class="b" src="static/img/ch/net-jellyfish.webp" alt="Jellyfish net barrier offshore" loading="lazy" decoding="async"><img class="c" src="static/img/ch/barrier-defence.webp" alt="Marine defence barrier with camera" loading="lazy" decoding="async"></div>
-          <div class="pn__text"><span>4.4</span><h3>Marine Barriers &amp; Nets</h3><p>Swimline demarcation, jet-ski and safety barriers, and jellyfish nets for beaches and coastal developments. Modular Marine Defence Barriers protect critical infrastructure.</p></div>
-        </article>
-        <article class="pn pn--env">
-          <div class="pn__text"><span>4.5</span><h3>Booms &amp; Silt Curtains</h3><p>Oil booms in PVC, PU and neoprene rubber to protect shorelines and water intakes, and silt curtains manufactured in KSA for dredging and reclamation.</p></div>
-          <div class="pn__media"><img class="a" src="static/img/ch/boom-oil.webp" alt="Oil containment boom deployed on water" loading="lazy" decoding="async"><img class="b" src="static/img/ch/silt-curtain.webp" alt="Silt curtain sections at the workshop" loading="lazy" decoding="async"></div>
-        </article>
-        <article class="pn pn--pontoon">
-          <div class="pn__media"><img class="a" src="static/img/ch/pontoon-jetski.webp" alt="Modular jet-ski docks in a marina" loading="lazy" decoding="async"><img class="b" src="static/img/ch/marina-pedestal.webp" alt="Marina service pedestal at dusk" loading="lazy" decoding="async"></div>
-          <div class="pn__text"><span>4.6</span><h3>Pontoons &amp; Marinas</h3><p>Modular PE pontoons and jet-ski docks, concrete and marine-grade aluminium pontoons, and marina pedestals from our partner Meqtec.</p></div>
-        </article>
-        <article class="pn pn--offshore">
-          <div class="pn__media"><img class="a" src="static/img/ch/offshore-atex.webp" alt="Explosion-proof navigation lights on an offshore platform" loading="lazy" decoding="async"><img class="b" src="static/img/ch/dredge-floats.webp" alt="Dredging pipe floats stacked at the yard" loading="lazy" decoding="async"></div>
-          <div class="pn__text"><span>4.7</span><h3>Offshore &amp; Dredging</h3><p>ATEX-certified explosion-proof aids to navigation for offshore platforms, and dredging pipe floats.</p></div>
-        </article>
-      </div>
+    <div class="protect" data-reveal>
+      <div class="protect__text"><span>Environmental protection</span><h3>Booms &amp; Silt Curtains</h3><p>Oil booms in PVC, PU and neoprene rubber to protect shorelines and water intakes, and silt curtains manufactured in KSA for dredging and reclamation.</p></div>
+      <div class="protect__media"><img src="static/img/ch/boom-oil.webp" alt="Oil containment boom deployed on water" loading="lazy" decoding="async"><img src="static/img/ch/silt-curtain.webp" alt="Silt curtain sections at the workshop" loading="lazy" decoding="async"></div>
     </div>
   </section>
 
@@ -826,9 +920,14 @@ html, body { margin: 0; background: #04121f; }
         <ul class="caps">
           <li><b>Cloud-based monitoring</b>Real-time data access from any location</li>
           <li><b>Server-based systems</b>Full functionality for clients prioritising local control</li>
-          <li><b>GPS trackers</b>Location, speed and movement of buoys, barriers and dumb barges</li>
         </ul>
-        <p class="sw"><b>Software</b>Solar Calculator · Obscape Portal · Environmental Analytics (amroTEK) · Mesh Defense</p>
+        <div class="offers">
+          <div><small>Offering 01</small><b>Environmental Monitoring</b>Data and reports from water, weather and ocean sensors, delivered from each monitoring station.</div>
+          <div><small>Offering 02</small><b>Marine / All-Asset Monitoring</b>Every marine asset and connected device in one place, with command, control and action / response capabilities.</div>
+        </div>
+        <p class="cca"><span>Command</span><i></i><span>Control</span><i></i><span>Act</span></p>
+        <p class="offers-note">Showing data from an environmental station and monitoring and controlling an entire asset network are two separate offerings.</p>
+        <p class="sw"><b>Software</b>Solar Calculator · Obscape Portal · Environmental Analytics (amroTEK) · Sentinel | ARKSPACE</p>
       </div>
       <div class="ch-intel__stage">
         <figure class="asset asset--a"><img class="" src="static/img/ch/ais-buoy.webp" alt="Navigation buoy fitted with an AIS unit" loading="lazy" decoding="async"><figcaption>AIS-equipped aid to navigation</figcaption></figure>
@@ -846,28 +945,28 @@ html, body { margin: 0; background: #04121f; }
     <div class="ch-svc__wrap">
       <div class="ch-svc__media" data-svc-media>
         <div class="svc-empty" data-svc-empty><p class="svc-empty__n">08</p><p class="svc-empty__t">field services</p><p class="svc-empty__h">Select a service to see it in the field</p></div>
-        <figure class="svc-img" data-svc-img="0" id="svc-panel-0" role="region" aria-label="Installation &amp; Maintenance" hidden><img src="static/img/ch/svc-install-vessel.webp" alt="Installation vessel lifting a buoy" loading="lazy" decoding="async"><figcaption><span>01</span>Installation &amp; Maintenance</figcaption></figure>
-        <figure class="svc-img" data-svc-img="1" id="svc-panel-1" role="region" aria-label="Diving &amp; Condition Surveys" hidden><img src="static/img/ch/svc-diving.webp" alt="Diver inspecting mooring chain underwater" loading="lazy" decoding="async"><figcaption><span>02</span>Diving &amp; Condition Surveys</figcaption></figure>
-        <figure class="svc-img" data-svc-img="2" id="svc-panel-2" role="region" aria-label="Fabrication &amp; Testing" hidden><img src="static/img/ch/svc-fabrication.webp" alt="Fabricated steel beacon structures in the workshop" loading="lazy" decoding="async"><figcaption><span>03</span>Fabrication &amp; Testing</figcaption></figure>
-        <figure class="svc-img" data-svc-img="3" id="svc-panel-3" role="region" aria-label="Quay Wall Services" hidden><img src="static/img/ch/svc-fender-install.webp" alt="Technician installing a quay-wall fender" loading="lazy" decoding="async"><figcaption><span>04</span>Quay Wall Services</figcaption></figure>
-        <figure class="svc-img" data-svc-img="4" id="svc-panel-4" role="region" aria-label="Design, Consultancy &amp; Training" hidden><img src="static/img/ch/svc-commissioning.webp" alt="Lantern commissioning on a steel beacon" loading="lazy" decoding="async"><figcaption><span>05</span>Design, Consultancy &amp; Training</figcaption></figure>
+        <figure class="svc-img" data-svc-img="0" id="svc-panel-0" role="region" aria-label="Design &amp; Consultancy" hidden><img src="static/img/ch/svc-commissioning.webp" alt="Lantern commissioning on a steel beacon" loading="lazy" decoding="async"><figcaption><span>01</span>Design &amp; Consultancy</figcaption></figure>
+        <figure class="svc-img" data-svc-img="1" id="svc-panel-1" role="region" aria-label="Installation &amp; Maintenance" hidden><img src="static/img/ch/svc-install-vessel.webp" alt="Installation vessel lifting a buoy" loading="lazy" decoding="async"><figcaption><span>02</span>Installation &amp; Maintenance</figcaption></figure>
+        <figure class="svc-img" data-svc-img="2" id="svc-panel-2" role="region" aria-label="Diving &amp; Condition Surveys" hidden><img src="static/img/ch/svc-diving.webp" alt="Diver inspecting mooring chain underwater" loading="lazy" decoding="async"><figcaption><span>03</span>Diving &amp; Condition Surveys</figcaption></figure>
+        <figure class="svc-img" data-svc-img="3" id="svc-panel-3" role="region" aria-label="Fabrication &amp; Testing" hidden><img src="static/img/ch/svc-fabrication.webp" alt="Fabricated steel beacon structures in the workshop" loading="lazy" decoding="async"><figcaption><span>04</span>Fabrication &amp; Testing</figcaption></figure>
+        <figure class="svc-img" data-svc-img="4" id="svc-panel-4" role="region" aria-label="Quay Wall Services" hidden><img src="static/img/ch/svc-fender-install.webp" alt="Technician installing a quay-wall fender" loading="lazy" decoding="async"><figcaption><span>05</span>Quay Wall Services</figcaption></figure>
         <figure class="svc-img" data-svc-img="5" id="svc-panel-5" role="region" aria-label="Surveys" hidden><img src="static/img/ch/svc-survey.webp" alt="Engineer on an offshore survey" loading="lazy" decoding="async"><figcaption><span>06</span>Surveys</figcaption></figure>
-        <figure class="svc-img" data-svc-img="6" id="svc-panel-6" role="region" aria-label="Pontoons &amp; Rentals" hidden><img src="static/img/ch/svc-pontoon-install.webp" alt="Team installing a pontoon in a marina" loading="lazy" decoding="async"><figcaption><span>07</span>Pontoons &amp; Rentals</figcaption></figure>
-        <figure class="svc-img" data-svc-img="7" id="svc-panel-7" role="region" aria-label="Beach Cleaning" hidden><img src="static/img/ch/svc-beach-cleaning.webp" alt="Beach cleaning machine at sunset" loading="lazy" decoding="async"><figcaption><span>08</span>Beach Cleaning</figcaption></figure>
+        <figure class="svc-img" data-svc-img="6" id="svc-panel-6" role="region" aria-label="Rentals" hidden><img src="static/img/ch/svc-pontoon-install.webp" alt="Team installing a pontoon in a marina" loading="lazy" decoding="async"><figcaption><span>07</span>Rentals</figcaption></figure>
+        <figure class="svc-img" data-svc-img="7" id="svc-panel-7" role="region" aria-label="Shoreline Maintenance" hidden><img src="static/img/ch/svc-beach-cleaning.webp" alt="Beach cleaning machine at sunset" loading="lazy" decoding="async"><figcaption><span>08</span>Shoreline Maintenance</figcaption></figure>
         <button type="button" class="svc-close" data-svc-close aria-label="Close and return to all services" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 1l10 10M11 1L1 11" stroke="currentColor" stroke-width="1.5"/></svg><span>All services</span></button>
       </div>
       <div class="ch-svc__list">
         <p class="kicker">06 &nbsp;·&nbsp; Engineering &amp; Services</p>
         <h2 id="ch6-t">Field-proven, from design to maintenance</h2>
         <ol>
-          <li><button type="button" class="svc-opt" data-svc="0" aria-expanded="false" aria-controls="svc-panel-0"><em>01</em><b>Installation &amp; Maintenance</b><span>Thousands of buoys installed across the GCC, and Annual Maintenance Contracts that keep systems running.</span></button></li>
-          <li><button type="button" class="svc-opt" data-svc="1" aria-expanded="false" aria-controls="svc-panel-1"><em>02</em><b>Diving &amp; Condition Surveys</b><span>Underwater inspection of moorings, hulls and structures by our field teams.</span></button></li>
-          <li><button type="button" class="svc-opt" data-svc="2" aria-expanded="false" aria-controls="svc-panel-2"><em>03</em><b>Fabrication &amp; Testing</b><span>In-house steel and aluminium fabrication: shipbuilding-grade steel, grit blasting, HDG and powder coating.</span></button></li>
-          <li><button type="button" class="svc-opt" data-svc="3" aria-expanded="false" aria-controls="svc-panel-3"><em>04</em><b>Quay Wall Services</b><span>Fender installation, bollard repair and quay-wall coping repair.</span></button></li>
-          <li><button type="button" class="svc-opt" data-svc="4" aria-expanded="false" aria-controls="svc-panel-4"><em>05</em><b>Design, Consultancy &amp; Training</b><span>Steel buoys and beacons designed in-house by our Naval Architect, plus commissioning and client training.</span></button></li>
-          <li><button type="button" class="svc-opt" data-svc="5" aria-expanded="false" aria-controls="svc-panel-5"><em>06</em><b>Surveys</b><span>Offshore and GSM surveys for monitoring deployments.</span></button></li>
-          <li><button type="button" class="svc-opt" data-svc="6" aria-expanded="false" aria-controls="svc-panel-6"><em>07</em><b>Pontoons &amp; Rentals</b><span>Pontoon installation, and short or long-term rental of turbidity buoys, current profilers and water-quality equipment.</span></button></li>
-          <li><button type="button" class="svc-opt" data-svc="7" aria-expanded="false" aria-controls="svc-panel-7"><em>08</em><b>Beach Cleaning</b><span>Mechanical beach cleaning and grading for coastal developments.</span></button></li>
+          <li><button type="button" class="svc-opt" data-svc="0" aria-expanded="false" aria-controls="svc-panel-0"><em>01</em><b>Design &amp; Consultancy</b><span>Technical consultancy, engineering design and value engineering.</span></button></li>
+          <li><button type="button" class="svc-opt" data-svc="1" aria-expanded="false" aria-controls="svc-panel-1"><em>02</em><b>Installation &amp; Maintenance</b><span>Buoy installation, commissioning, repair and long-term maintenance. Thousands of buoys installed globally.</span></button></li>
+          <li><button type="button" class="svc-opt" data-svc="2" aria-expanded="false" aria-controls="svc-panel-2"><em>03</em><b>Diving &amp; Condition Surveys</b><span>Underwater inspection of moorings, hulls and structures by our field teams.</span></button></li>
+          <li><button type="button" class="svc-opt" data-svc="3" aria-expanded="false" aria-controls="svc-panel-3"><em>04</em><b>Fabrication &amp; Testing</b><span>Bespoke fabrication and manufacturing of marine and environmental solutions.</span></button></li>
+          <li><button type="button" class="svc-opt" data-svc="4" aria-expanded="false" aria-controls="svc-panel-4"><em>05</em><b>Quay Wall Services</b><span>Fender installation, bollard repair and quay-wall coping repair.</span></button></li>
+          <li><button type="button" class="svc-opt" data-svc="5" aria-expanded="false" aria-controls="svc-panel-5"><em>06</em><b>Surveys</b><span>Offshore Condition Surveys &amp; GSM Surveys for monitoring deployments.</span></button></li>
+          <li><button type="button" class="svc-opt" data-svc="6" aria-expanded="false" aria-controls="svc-panel-6"><em>07</em><b>Rentals</b><span>Pneumatic fenders for STS (ship-to-ship) operations, workboats, buoys including wreck marker buoys, floating pontoons and barriers for events, and environmental buoys and equipment for short- and long-term monitoring, data capture and compliance.</span></button></li>
+          <li><button type="button" class="svc-opt" data-svc="7" aria-expanded="false" aria-controls="svc-panel-7"><em>08</em><b>Shoreline Maintenance</b><span>Mechanical beach cleaning and grading, plus installation and maintenance of swimlines and jellyfish nets for coastal developments and beachfront properties.</span></button></li>
         </ol>
       </div>
     </div>
@@ -879,29 +978,32 @@ html, body { margin: 0; background: #04121f; }
     <div class="ch-ind__wrap">
       <div class="ch-ind__nav" data-reveal>
         <p class="kicker"><b data-chnum>07</b> &nbsp;·&nbsp; Industries we serve</p>
-        <h2 id="ch7-t">One engineering ecosystem. Five industries.</h2>
+        <h2 id="ch7-t">One engineering ecosystem. Six industries.</h2>
         <ol class="ind-list" role="tablist" aria-label="Industries">
-          <li><button type="button" role="tab" id="ind-tab-ports" aria-controls="ind-panel" aria-selected="true" data-ind="0"><span>01</span>Ports &amp; Harbours<i aria-hidden="true"></i></button></li>
-          <li><button type="button" role="tab" id="ind-tab-oilgas" aria-controls="ind-panel" aria-selected="false" data-ind="1"><span>02</span>Oil &amp; Gas<i aria-hidden="true"></i></button></li>
-          <li><button type="button" role="tab" id="ind-tab-defense" aria-controls="ind-panel" aria-selected="false" data-ind="2"><span>03</span>Defense<i aria-hidden="true"></i></button></li>
-          <li><button type="button" role="tab" id="ind-tab-env" aria-controls="ind-panel" aria-selected="false" data-ind="3"><span>04</span>Environmental<i aria-hidden="true"></i></button></li>
-          <li><button type="button" role="tab" id="ind-tab-marinas" aria-controls="ind-panel" aria-selected="false" data-ind="4"><span>05</span>Marinas &amp; Tourism<i aria-hidden="true"></i></button></li>
+          <li><button type="button" role="tab" id="ind-tab-oilgas" aria-controls="ind-panel" aria-selected="true" data-ind="0"><span>01</span>Oil &amp; Gas<i aria-hidden="true"></i></button></li>
+          <li><button type="button" role="tab" id="ind-tab-defence" aria-controls="ind-panel" aria-selected="false" data-ind="1"><span>02</span>Defence &amp; Critical Infrastructure<i aria-hidden="true"></i></button></li>
+          <li><button type="button" role="tab" id="ind-tab-ports" aria-controls="ind-panel" aria-selected="false" data-ind="2"><span>03</span>Ports &amp; Harbours<i aria-hidden="true"></i></button></li>
+          <li><button type="button" role="tab" id="ind-tab-marinas" aria-controls="ind-panel" aria-selected="false" data-ind="3"><span>04</span>Marinas &amp; Waterfronts<i aria-hidden="true"></i></button></li>
+          <li><button type="button" role="tab" id="ind-tab-coastal" aria-controls="ind-panel" aria-selected="false" data-ind="4"><span>05</span>Coastal Development<i aria-hidden="true"></i></button></li>
+          <li><button type="button" role="tab" id="ind-tab-env" aria-controls="ind-panel" aria-selected="false" data-ind="5"><span>06</span>Environmental &amp; Water Resources<i aria-hidden="true"></i></button></li>
         </ol>
         <div class="ind-detail" id="ind-panel" role="tabpanel" aria-live="polite">
-          <div class="ind-copy is-active" data-ind-copy="0"><h3>Ports &amp; Harbours</h3><p>Aids to navigation for channels and port entries, PIANC fender systems, bollards and quay hardware, quay-wall surveys, refurbishment and maintenance.</p><a class="ind-cta" href="#ch-4">See port infrastructure <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-          <div class="ind-copy" data-ind-copy="1"><h3>Oil &amp; Gas</h3><p>ATEX-certified, explosion-proof aids to navigation for offshore platforms, plus marking, obstruction lighting and remote monitoring of offshore assets.</p><a class="ind-cta" href="#ch-4">See offshore solutions <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-          <div class="ind-copy" data-ind-copy="2"><h3>Defense</h3><p>Modular Marine Defence Barriers that create turnkey protection for critical marine infrastructure, plus Mesh Defense monitoring, command and control.</p><a class="ind-cta" href="#ch-4">See defence barriers <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-          <div class="ind-copy" data-ind-copy="3"><h3>Environmental</h3><p>Turnkey environmental monitoring: MET ocean and wave buoys, water-quality stations, current profilers and tide gauges, with silt curtains and booms to protect the water.</p><a class="ind-cta" href="#ch-3">See monitoring <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
-          <div class="ind-copy" data-ind-copy="4"><h3>Marinas &amp; Tourism</h3><p>Modular pontoons and jet-ski docks, marina pedestals, swimline and jellyfish-net barriers that keep waterfronts and beaches safe for visitors.</p><a class="ind-cta" href="#ch-4">See marina products <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+          <div class="ind-copy is-active" data-ind-copy="0"><h3>Oil &amp; Gas</h3><p>ATEX-certified, explosion-proof aids to navigation for offshore platforms, plus marking, obstruction lighting and remote monitoring of offshore assets.</p><a class="ind-cta" href="#ch-4">See offshore solutions <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+          <div class="ind-copy" data-ind-copy="1"><h3>Defence &amp; Critical Infrastructure</h3><p>Modular Marine Defence Barriers that create turnkey protection for critical marine infrastructure, plus Sentinel | ARKSPACE monitoring, command and control.</p><a class="ind-cta" href="#ch-4">See defence barriers <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+          <div class="ind-copy" data-ind-copy="2"><h3>Ports &amp; Harbours</h3><p>Aids to navigation for channels and port entries, PIANC fender systems, bollards and quay hardware, quay-wall surveys, refurbishment and maintenance.</p><a class="ind-cta" href="#ch-4">See port infrastructure <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+          <div class="ind-copy" data-ind-copy="3"><h3>Marinas &amp; Waterfronts</h3><p>Modular pontoons and jet-ski docks, marina pedestals, swimline and jellyfish-net barriers that keep waterfronts and beaches safe for visitors.</p><a class="ind-cta" href="#ch-4">See marina products <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+          <div class="ind-copy" data-ind-copy="4"><h3>Coastal Development</h3><p>Swimlines, jellyfish nets and silt curtains for new coastal and beachfront developments, with shoreline maintenance and environmental monitoring during and after construction.</p><a class="ind-cta" href="#ch-6">See shoreline services <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+          <div class="ind-copy" data-ind-copy="5"><h3>Environmental &amp; Water Resources</h3><p>Turnkey environmental monitoring: MET ocean and wave buoys, water-quality stations, current profilers and tide gauges, with silt curtains and booms to protect the water.</p><a class="ind-cta" href="#ch-3">See monitoring <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
         </div>
       </div>
       <div class="ch-ind__media" aria-hidden="true">
-        <figure class="ind-img is-active" data-ind-img="0"><img src="static/img/x/ind-ports.webp" alt="AMRO installation vessel working alongside a port quay" loading="lazy" decoding="async"></figure>
-        <figure class="ind-img" data-ind-img="1"><img src="static/img/x/ind-oilgas.webp" alt="Explosion-proof navigation lantern on an offshore platform" loading="lazy" decoding="async"></figure>
-        <figure class="ind-img" data-ind-img="2"><img src="static/img/x/ind-defense.webp" alt="Marine Defence Barrier with camera mast in a harbour" loading="lazy" decoding="async"></figure>
-        <figure class="ind-img" data-ind-img="3"><img src="static/img/x/ind-env.webp" alt="AMRO oceanographic buoy deployed at sea" loading="lazy" decoding="async"></figure>
-        <figure class="ind-img" data-ind-img="4"><img src="static/img/ch/marina-pedestal.webp" alt="Marina service pedestals along a pontoon at dusk" loading="lazy" decoding="async"></figure>
-        <div class="ind-count"><b data-ind-n>01</b> / 05</div>
+        <figure class="ind-img is-active" data-ind-img="0"><img src="static/img/x/ind-oilgas.webp" alt="Explosion-proof navigation lantern on an offshore platform" loading="lazy" decoding="async"></figure>
+        <figure class="ind-img" data-ind-img="1"><img src="static/img/x/ind-defense.webp" alt="Marine Defence Barrier with camera mast in a harbour" loading="lazy" decoding="async"></figure>
+        <figure class="ind-img" data-ind-img="2"><img src="static/img/x/ind-ports.webp" alt="AMRO installation vessel working alongside a port quay" loading="lazy" decoding="async"></figure>
+        <figure class="ind-img" data-ind-img="3"><img src="static/img/ch/marina-pedestal.webp" alt="Marina service pedestals along a pontoon at dusk" loading="lazy" decoding="async"></figure>
+        <figure class="ind-img" data-ind-img="4"><img src="static/img/ch/barrier-swimline.webp" alt="Swimline demarcation barrier along a beach" loading="lazy" decoding="async"></figure>
+        <figure class="ind-img" data-ind-img="5"><img src="static/img/x/ind-env.webp" alt="AMRO oceanographic buoy deployed at sea" loading="lazy" decoding="async"></figure>
+        <div class="ind-count"><b data-ind-n>01</b> / 06</div>
       </div>
     </div>
   </section>
@@ -970,19 +1072,21 @@ html, body { margin: 0; background: #04121f; }
       <div><dt><span data-count="2015" data-plain>2015</span></dt><dd>Established in the UAE</dd></div>
       <div><dt><span data-count="300">300</span>+</dt><dd>Environmental stations across the GCC</dd></div>
       <div><dt><span data-count="50">50</span>+</dt><dd>Clients across government, ministries &amp; the private sector</dd></div>
+      <div><dt><span data-count="1000">1,000</span>+</dt><dd>Marine assets installed</dd></div>
       <div><dt><span data-count="2">2</span></dt><dd>Divisions: Marine &amp; Environmental</dd></div>
     </dl>
     <div class="about-lower">
       <ol class="timeline" data-timeline>
-        <li><b>2015</b><p>AMRO is founded, focused on marine and aviation: fenders, IALA-standard buoys, AtoN and AIS systems, pontoons, beacons and RACONs, aviation lighting and swimlines.</p></li>
+        <li><b>2015</b><p>AMRO is founded, focused on marine solutions and services including marine fenders, Aids to Navigation, floating barriers and quay wall equipment.</p></li>
         <li><b>2017</b><p>Gains ISO 9001:2015 accreditation for its quality management system.</p></li>
-        <li><b>2021</b><p>Authorised by Obscape B.V. as a distribution partner for its environmental monitoring systems across the GCC, Yemen and Kazakhstan.</p></li>
+        <li><b>2019</b><p>Expands operations outside the GCC to the Caspian Sea.</p></li>
         <li><b>2022</b><p>The Environmental Division is introduced, with MetOcean and environmental monitoring stations for current profiling, water quality, air quality, water levels and waves.</p></li>
-        <li><b>Today</b><p>Two divisions, one total solution: 300+ environmental stations across the GCC and 50+ clients.</p></li>
+        <li><b>2026</b><p>Achieves ICV Certification.</p></li>
+        <li><b>Today</b><p>Two complementary divisions serving shared client needs, with 300+ environmental stations across the GCC and 1,000+ marine assets deployed.</p></li>
       </ol>
       <div class="divisions">
-        <div data-reveal><h3>Marine Division</h3><p>Aids to navigation, marine fender systems, mooring and docking, LifeLadder® safety access, obstruction and aviation lighting, in-house steel and aluminium fabrication, and installation, maintenance and quay-wall contracting.</p></div>
-        <div data-reveal><h3>Environmental Division</h3><p>Turnkey monitoring deployments: oceanographic and atmospheric instruments, real-time telemetry, environmental barriers (silt curtains, booms, acoustic deterrents) and long-term Asset Management &amp; Calibration services.</p></div>
+        <div data-reveal><h3>Marine Division</h3><ul class="div-list"><li>Aids to Navigation</li><li>Berthing &amp; Fendering</li><li>Mooring Systems</li><li>Floating Barriers</li><li>Marinas &amp; Floating Infrastructure</li><li>Specialist Marine Products</li></ul></div>
+        <div data-reveal><h3>Environment Division</h3><ul class="div-list"><li>MET Ocean Monitoring</li><li>Water Quality Monitoring</li><li>Meteorological Monitoring</li><li>Hydrological Monitoring</li><li>Coastal Monitoring</li><li>Environmental Protection</li><li>Monitoring Software</li></ul></div>
         <a class="about-cta" href="#ch-14">Talk to the AMRO team <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
     </div>
@@ -994,37 +1098,44 @@ html, body { margin: 0; background: #04121f; }
       <div class="map-copy" data-reveal>
         <p class="kicker"><b data-chnum>10</b> &nbsp;·&nbsp; Regional presence</p>
         <h2 id="ch10-t">Connected across the region</h2>
-        <p>Headquartered at Jazeera Port, Ras Al Khaimah, AMRO delivers across the UAE, Oman and the wider GCC, and supplies projects further afield.</p>
-        <div class="map-panel" aria-live="polite"><small data-map-kind>Head office</small><h3 data-map-name>Ras Al Khaimah</h3><p data-map-text>WH10 Jazeera Port. Head office, fabrication and field services.</p></div>
-        <p class="map-beyond"><b>Also supplying</b>Caspian (Kazakhstan) · Africa · Maldives · Europe (Spain)</p>
+        <p>Headquartered in the UAE, AMRO delivers across the GCC and globally.</p>
+        <div class="map-panel" aria-live="polite"><small data-map-kind>Head office</small><h3 data-map-name>UAE</h3><p data-map-text>WH10 Jazeera Port, Ras Al Khaimah</p></div>
       </div>
       <div class="map-stage" data-map>
         <canvas data-map-canvas aria-hidden="true"></canvas>
         <div class="map-pins">
-          <button type="button" class="pin pin--hq is-hq" data-pin="0" data-lat="25.7" data-lon="55.79" data-kind="Head office" data-name="Ras Al Khaimah" data-text="WH10 Jazeera Port. Head office, fabrication and field services." aria-label="Ras Al Khaimah, Head office"><i></i><span>Ras Al Khaimah</span></button>
-          <button type="button" class="pin pin--uaq" data-pin="1" data-lat="25.57" data-lon="55.57" data-kind="Supporting facility" data-name="Umm Al Quwain" data-text="Ahmed Bin Rashid Port." aria-label="Umm Al Quwain, Supporting facility"><i></i><span>Umm Al Quwain</span></button>
-          <button type="button" class="pin pin--dxb" data-pin="2" data-lat="25.2" data-lon="55.27" data-kind="Projects" data-name="Dubai" data-text="Water-quality stations, environmental buoys and silt curtains." aria-label="Dubai, Projects"><i></i><span>Dubai</span></button>
-          <button type="button" class="pin pin--auh" data-pin="3" data-lat="24.45" data-lon="54.38" data-kind="Projects" data-name="Abu Dhabi" data-text="Wave buoys, current-monitoring and water-quality stations." aria-label="Abu Dhabi, Projects"><i></i><span>Abu Dhabi</span></button>
-          <button type="button" class="pin pin--omn" data-pin="4" data-lat="23.59" data-lon="58.38" data-kind="Operations" data-name="Oman" data-text="Marine products, consultancy, installation and weather stations." aria-label="Oman, Operations"><i></i><span>Oman</span></button>
-          <button type="button" class="pin pin--qat" data-pin="5" data-lat="25.29" data-lon="51.53" data-kind="Projects" data-name="Qatar" data-text="Environmental data loggers and server (2025)." aria-label="Qatar, Projects"><i></i><span>Qatar</span></button>
-          <button type="button" class="pin pin--ksa" data-pin="6" data-lat="28.0" data-lon="35.2" data-kind="Operations" data-name="Kingdom of Saudi Arabia" data-text="Environmental monitoring solutions and instrumentation, including NEOM." aria-label="Kingdom of Saudi Arabia, Operations"><i></i><span>Kingdom of Saudi Arabia</span></button>
+          <button type="button" class="pin pin--hq is-hq pin--b" data-pin="0" data-lat="24.2" data-lon="54.4" data-kind="Head office" data-name="UAE" data-text="WH10 Jazeera Port, Ras Al Khaimah" aria-label="UAE, Head office"><i></i><span>UAE</span></button>
+          <button type="button" class="pin pin--l" data-pin="1" data-lat="12.8" data-lon="45.03" data-kind="Destination" data-name="Yemen (Aden)" data-text="Served from AMRO’s head office in the UAE." aria-label="Yemen (Aden), served from the UAE"><i></i><span>Yemen (Aden)</span></button>
+          <button type="button" class="pin pin--l" data-pin="2" data-lat="29.37" data-lon="47.98" data-kind="Destination" data-name="Kuwait" data-text="Served from AMRO’s head office in the UAE." aria-label="Kuwait, served from the UAE"><i></i><span>Kuwait</span></button>
+          <button type="button" class="pin pin--l" data-pin="3" data-lat="26.07" data-lon="50.55" data-kind="Destination" data-name="Bahrain" data-text="Served from AMRO’s head office in the UAE." aria-label="Bahrain, served from the UAE"><i></i><span>Bahrain</span></button>
+          <button type="button" class="pin pin--r" data-pin="4" data-lat="4.18" data-lon="73.51" data-kind="Destination" data-name="Maldives" data-text="Served from AMRO’s head office in the UAE." aria-label="Maldives, served from the UAE"><i></i><span>Maldives</span></button>
+          <button type="button" class="pin pin--r" data-pin="5" data-lat="-4.62" data-lon="55.45" data-kind="Destination" data-name="Seychelles" data-text="Served from AMRO’s head office in the UAE." aria-label="Seychelles, served from the UAE"><i></i><span>Seychelles</span></button>
+          <button type="button" class="pin pin--t" data-pin="6" data-lat="21" data-lon="78" data-kind="Destination" data-name="India" data-text="Served from AMRO’s head office in the UAE." aria-label="India, served from the UAE"><i></i><span>India</span></button>
+          <button type="button" class="pin pin--t" data-pin="7" data-lat="46.5" data-lon="60" data-kind="Destination" data-name="Kazakhstan" data-text="Served from AMRO’s head office in the UAE." aria-label="Kazakhstan, served from the UAE"><i></i><span>Kazakhstan</span></button>
+          <button type="button" class="pin pin--region pin--c" data-pin="8" data-lat="4" data-lon="22" data-kind="Region" data-name="Africa" data-text="Served from AMRO’s head office in the UAE." aria-label="Africa, served from the UAE"><i></i><span>Africa</span></button>
+          <button type="button" class="pin pin--r" data-pin="9" data-lat="-20.2" data-lon="57.5" data-kind="Destination" data-name="Mauritius" data-text="Served from AMRO’s head office in the UAE." aria-label="Mauritius, served from the UAE"><i></i><span>Mauritius</span></button>
+          <button type="button" class="pin pin--region pin--c" data-pin="10" data-lat="49" data-lon="12" data-kind="Region" data-name="Europe" data-text="Served from AMRO’s head office in the UAE." aria-label="Europe, served from the UAE"><i></i><span>Europe</span></button>
         </div>
-        <p class="map-caption">Locations shown at city / region level</p>
+        <p class="map-caption">Locations shown at country / region level</p>
       </div>
     </div>
   </section>
 
-  <!-- 11 — partners (clients are listed in the strip under the hero, not repeated here) -->
+  <!-- 11 — partners: AMRO's own capability (no OEM names, per client handoff) -->
   <section class="ch ch-part" data-light id="ch-11" data-chapter="11" data-title="Partners" aria-labelledby="ch11-t">
     <div class="ch-part__head" data-reveal>
-      <p class="kicker"><b data-chnum>11</b> &nbsp;·&nbsp; Partners</p>
-      <h2 id="ch11-t">Backed by the manufacturers that set the standard</h2>
-      <p>AMRO works with established OEMs and technology providers, and is the official regional distributor for several of them, so every solution is fully supported.</p>
+      <p class="kicker"><b data-chnum>11</b> &nbsp;·&nbsp; Partners &amp; capability</p>
+      <h2 id="ch11-t">Integration, distribution and maintenance under one roof</h2>
+      <p>AMRO provides approved system integration, authorized distribution and lifecycle maintenance across its Marine and Environment divisions. Our complementary capabilities support the design, engineering and delivery of complete turnkey solutions.</p>
     </div>
-    <div class="part-belt" data-reveal><ul><li>Sabik</li><li>Carmanah</li><li>Flash Technology</li><li>FullOceans</li><li>Yantai Taihong</li><li>Port-Safety</li><li>Obscape</li><li>LightGuard</li><li>In-Situ</li><li>Nortek</li><li>NKE Instrumentation</li><li>Mesemar</li><li>PMS</li><li>Meqtec</li><li>Sunhelm Marine</li><li>Envocoast</li></ul><ul aria-hidden="true"><li>Sabik</li><li>Carmanah</li><li>Flash Technology</li><li>FullOceans</li><li>Yantai Taihong</li><li>Port-Safety</li><li>Obscape</li><li>LightGuard</li><li>In-Situ</li><li>Nortek</li><li>NKE Instrumentation</li><li>Mesemar</li><li>PMS</li><li>Meqtec</li><li>Sunhelm Marine</li><li>Envocoast</li></ul></div>
-    <div class="part-auth">
-      <div data-reveal><small>In-Situ Inc.</small><h3>Authorised System Integrator</h3><p>Trained to integrate, support and maintain In-Situ water-quality instruments supplied on AMRO projects.</p></div>
-      <div data-reveal><small>Obscape B.V.</small><h3>Distribution Partner, since 2021</h3><p>Authorised vendor of Obscape environmental monitoring systems across the UAE, KSA, Oman, Qatar, Bahrain, Kuwait, Yemen and Kazakhstan.</p></div>
+    <div class="part-auth part-auth--3">
+      <div data-reveal><small>Approved</small><h3>Systems Integrator</h3><p>Approved to integrate, configure and commission marine and environmental systems into complete, working installations.</p></div>
+      <div data-reveal><small>Lifecycle</small><h3>Maintenance Provider</h3><p>Commissioning, calibration, repair and long-term maintenance that keep every installed system performing.</p></div>
+      <div data-reveal><small>Authorized</small><h3>Distributor</h3><p>Authorized supply of marine and environmental equipment, fully supported by AMRO engineers in the region.</p></div>
+    </div>
+    <div class="part-turnkey" data-reveal>
+      <p class="part-turnkey__lead">Marine and Environment: two divisions whose skills complement each other, delivering one complete turnkey project.</p>
+      <ol><li>Design</li><li>Engineering</li><li>Integration</li><li>Installation</li><li>Ongoing maintenance</li></ol>
     </div>
   </section>
 
@@ -1042,27 +1153,24 @@ html, body { margin: 0; background: #04121f; }
         <li data-reveal><b>ISO 45001:2018</b><span>Occupational health &amp; safety management system</span></li>
       </ol>
       <dl class="cert-list">
-        <div data-reveal><dt>IALA</dt><dd>Industrial member. Aids to navigation supplied in line with IALA buoyage standards.</dd></div>
-        <div data-reveal><dt>PIANC</dt><dd>Fender systems designed and tested to PIANC guidelines through partner Yantai Taihong, a PIANC member.</dd></div>
-        <div data-reveal><dt>ISO 17357:2014</dt><dd>Pneumatic fenders manufactured and tested to this standard.</dd></div>
-        <div data-reveal><dt>ICAO / FAA</dt><dd>Aviation obstruction and airfield lighting that meets ICAO and FAA requirements.</dd></div>
-        <div data-reveal><dt>UAE ICV</dt><dd>In-Country Value certified, No. 124617.</dd></div>
-        <div data-reveal><dt>IHMA</dt><dd>Member.</dd></div>
+        <div data-reveal><dt>IALA</dt><dd>IALA AtoN Manager Certified. IALA Industrial Member. Providing Aids to Navigation in line with IALA Standards, Guidelines &amp; Recommendations.</dd></div>
+        <div data-reveal><dt>ICAO / FAA</dt><dd>Aviation Obstruction lighting that meets ICAO and FAA requirements.</dd></div>
+        <div data-reveal><dt>IHMA</dt><dd>Member of the International Harbour Masters Association.</dd></div>
+        <div data-reveal><dt>PIANC</dt><dd>Fender systems designed, tested and certified to PIANC guidelines.</dd></div>
+        <div data-reveal><dt>ISO 17357:2014</dt><dd>Pneumatic fenders engineered, manufactured and certified to meet applicable international standards.</dd></div>
         <div data-reveal><dt>Third-party inspection</dt><dd>Independent inspection available, including Lloyd’s Register and Bureau Veritas.</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- 13 — news: reusable layout, hidden until AMRO supplies approved articles (preview with ?news=1).
-       In Odoo, render the same markup from a website.blog post loop: one .news-feature + up to three .news-item. -->
-  <section class="ch ch-news" id="ch-13" data-chapter="13" data-title="News" aria-labelledby="ch13-t" hidden data-news>
+  <!-- 13 — news: listing; each card opens its own article page -->
+  <section class="ch ch-news" id="ch-13" data-chapter="13" data-title="News" aria-labelledby="ch13-t">
     <div class="ch-news__head" data-reveal><p class="kicker"><b data-chnum>13</b> &nbsp;·&nbsp; News &amp; insights</p><h2 id="ch13-t">Insights from the marine environment</h2></div>
     <div class="news-grid">
-      <article class="news-feature" data-reveal><figure><img src="static/img/x/prj-tsunami.webp" alt="" loading="lazy" decoding="async"></figure><div><p class="news-meta"><span>Category</span><time>Date</time></p><h3>Featured article title</h3><p>Article summary, two lines.</p><a href="#ch-13">Read more <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article>
-      <article class="news-item" data-reveal><figure><img src="static/img/ch/met-ebm16.webp" alt="" loading="lazy" decoding="async"></figure><p class="news-meta"><span>Category</span><time>Date</time></p><h3>Article title</h3><a href="#ch-13">Read more <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></article>
-      <article class="news-item" data-reveal><figure><img src="static/img/ch/svc-install-vessel.webp" alt="" loading="lazy" decoding="async"></figure><p class="news-meta"><span>Category</span><time>Date</time></p><h3>Article title</h3><a href="#ch-13">Read more <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></article>
+      <article class="news-feature" data-reveal><figure><img src="static/img/ch/aton-special-mark.webp" alt="Yellow special-mark buoy at sea" loading="lazy" decoding="async"></figure><div><p class="news-meta"><span>Aids to Navigation</span><time datetime="2026-12">Dec 2026</time></p><h3>IALA Maritime Buoyage System — Region A</h3><p>How IALA Region A buoy marks work, why physical buoys still matter, and the limits of GPS, AIS and virtual buoyage when satellite signals are disrupted.</p><a href="article-iala-buoyage-region-a.html" data-keep-embed aria-label="Read more: IALA Maritime Buoyage System — Region A">Read more <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div></article>
+      <article class="news-item" data-reveal><figure><img src="static/img/ch/turbidity-amro.webp" alt="Turbidity monitoring buoys at the AMRO facility" loading="lazy" decoding="async"></figure><p class="news-meta"><span>Environmental Monitoring</span><time datetime="2026-12">Dec 2026</time></p><h3>Real-time turbidity monitoring during dredging</h3><p class="news-intro">Why dredging projects monitor turbidity in real time at several locations, how a monitoring network is set up, and how live data protects the environment and keeps works on schedule.</p><a href="article-dredging-turbidity-monitoring.html" data-keep-embed aria-label="Read more: Real-time turbidity monitoring during dredging">Read more <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></article>
+      <article class="news-item" data-reveal><figure><img src="static/img/ch/ais-buoy.webp" alt="AIS-equipped navigation buoy at sea" loading="lazy" decoding="async"></figure><p class="news-meta"><span>Technology</span><time datetime="2026-12">Dec 2026</time></p><h3>Smart Aids to Navigation: monitoring, data and technology</h3><p class="news-intro">How modern aids to navigation combine LED lanterns, solar power, AIS and remote monitoring to improve safety, cut maintenance visits and give authorities a live view of every mark.</p><a href="article-smart-aids-to-navigation.html" data-keep-embed aria-label="Read more: Smart Aids to Navigation: monitoring, data and technology">Read more <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></article>
     </div>
-    <p class="news-preview-note">Layout preview: awaiting approved articles</p>
   </section>
 
   <section class="ch ch-cta" id="ch-14" data-chapter="14" data-title="Work with AMRO" aria-labelledby="ch14-t">
@@ -1072,19 +1180,19 @@ html, body { margin: 0; background: #04121f; }
       <h2 id="ch14-t">Let’s engineer your next marine project</h2>
       <div class="paths">
         <a href="#ch-4"><small>01</small><b>Explore Products</b><span>Aids to navigation, moorings, fenders, barriers, pontoons</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a href="#ch-7"><small>02</small><b>Explore Solutions</b><span>Solutions by industry: ports, oil &amp; gas, defense, environmental, marinas</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a href="#ch-7"><small>02</small><b>Explore Solutions</b><span>Solutions by industry: oil &amp; gas, defence, ports, marinas, coastal, environmental</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
         <a href="mailto:info@amrome.com?subject=Quotation%20request"><small>03</small><b>Request a Quotation</b><span>Tell us your project scope and timeline</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
-        <a href="mailto:info@amrome.com?subject=Enquiry"><small>04</small><b>Contact AMRO</b><span>info@amrome.com · +971 (0)6 766 6403</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        <a href="tel:+97172442077"><small>04</small><b>Contact AMRO</b><span>+971 7 244 2077 · info@amrome.com</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
       </div>
     </div>
     <footer class="amro-foot">
       <div class="foot-brand"><span class="amro-foot__logo" aria-hidden="true"></span><p>Turnkey marine &amp; environmental solutions across the Middle East.</p>
-        <address>AMRO Marine &amp; Environmental LLC OPC<br>WH10 Jazeera Port, Ras Al Khaimah, UAE<br><a href="tel:+97167666403">+971 (0)6 766 6403</a><br><a href="mailto:info@amrome.com">info@amrome.com</a></address></div>
+        <address>AMRO Marine &amp; Environmental LLC OPC<br>United Arab Emirates<br><a href="tel:+97172442077">+971 7 244 2077</a><br><a href="mailto:info@amrome.com">info@amrome.com</a></address></div>
       <nav class="foot-cols" aria-label="Footer">
         <div><h4>Solutions</h4><ul><li><a href="#ch-2">Aids to Navigation</a></li><li><a href="#ch-3">Environmental Monitoring</a></li><li><a href="#ch-4">Marine Infrastructure</a></li><li><a href="#ch-4">Defense Barriers</a></li><li><a href="#ch-5">Connectivity &amp; Telemetry</a></li></ul></div>
-        <div><h4>Industries</h4><ul><li><a href="#ch-7" data-ind-go="0">Ports &amp; Harbours</a></li><li><a href="#ch-7" data-ind-go="1">Oil &amp; Gas</a></li><li><a href="#ch-7" data-ind-go="2">Defense</a></li><li><a href="#ch-7" data-ind-go="3">Environmental</a></li><li><a href="#ch-7" data-ind-go="4">Marinas &amp; Tourism</a></li></ul></div>
-        <div><h4>Services</h4><ul><li><a href="#ch-6">Installation &amp; Maintenance</a></li><li><a href="#ch-6">Rentals</a></li><li><a href="#ch-6">Consultancy &amp; Training</a></li><li><a href="#ch-6">Fabrication</a></li><li><a href="#ch-8">Projects</a></li></ul></div>
-        <div><h4>Software</h4><ul><li><a href="https://mesemar.com/en/solar-calculator/" target="_blank" rel="noopener">Solar Calculator</a></li><li><a href="https://obscape.com/portal/login" target="_blank" rel="noopener">Obscape Portal</a></li><li><span>Environmental Analytics (amroTEK)</span></li><li><span>Mesh Defense</span></li></ul></div>
+        <div><h4>Industries</h4><ul><li><a href="#ch-7" data-ind-go="0">Oil &amp; Gas</a></li><li><a href="#ch-7" data-ind-go="1">Defence &amp; Critical Infrastructure</a></li><li><a href="#ch-7" data-ind-go="2">Ports &amp; Harbours</a></li><li><a href="#ch-7" data-ind-go="3">Marinas &amp; Waterfronts</a></li><li><a href="#ch-7" data-ind-go="4">Coastal Development</a></li><li><a href="#ch-7" data-ind-go="5">Environmental &amp; Water Resources</a></li></ul></div>
+        <div><h4>Services</h4><ul><li><a href="#ch-6">Design &amp; Consultancy</a></li><li><a href="#ch-6">Installation &amp; Maintenance</a></li><li><a href="#ch-6">Rentals</a></li><li><a href="#ch-6">Fabrication</a></li><li><a href="projects.html" data-keep-embed>Projects</a></li></ul></div>
+        <div><h4>Software</h4><ul><li><a href="https://mesemar.com/en/solar-calculator/" target="_blank" rel="noopener">Solar Calculator</a></li><li><a href="https://obscape.com/portal/login" target="_blank" rel="noopener">Obscape Portal</a></li><li><a href="#ch-5">Environmental Analytics (amroTEK)</a></li><li><a href="#ch-5">Sentinel | ARKSPACE</a></li></ul></div>
         <div><h4>Company</h4><ul><li><a href="#ch-9">About AMRO</a></li><li><a href="#ch-10">Presence</a></li><li><a href="#ch-11">Partners</a></li><li><a href="#ch-12">Certifications</a></li><li><a href="#ch-14">Contact</a></li></ul></div>
       </nav>
       <div class="foot-base"><p>ISO 9001:2015 · ISO 14001:2015 · ISO 45001:2018 · UAE ICV No. 124617</p><p>© 2026 AMRO Marine | Environment</p></div>
@@ -2278,11 +2386,12 @@ html, body { margin: 0; background: #04121f; }
     var sec = $('.ch-about'); if (!sec) return;
     $$('[data-count]', sec).forEach(function (el) {
       var to = parseInt(el.getAttribute('data-count'), 10), plain = el.hasAttribute('data-plain'), done = false;
+      function fmt(v) { return plain ? String(v) : v.toLocaleString('en-US'); }
       if (!reduced) el.textContent = plain ? '1990' : '0';
       inView(el, function (on) {
-        if (!on || done) return; done = true; if (reduced) { el.textContent = to; return; }
+        if (!on || done) return; done = true; if (reduced) { el.textContent = fmt(to); return; }
         var from = plain ? 1990 : 0, t0 = performance.now(), D = plain ? 1600 : 1800;
-        (function f(now) { var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+        (function f(now) { var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 4); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(f); })(t0);
       });
     });
     var tl = $('[data-timeline]', sec), items = $$('li', tl), figs = $$('[data-par]', sec);
@@ -2296,62 +2405,60 @@ html, body { margin: 0; background: #04121f; }
   }
 
   // ------------------------------------------------------------- 10 presence map
-  // Coastline of the Gulf, Arabian Sea and Red Sea as one water polygon (lon, lat). Accuracy is regional, for a dot-matrix overview.
-  var SEA = [[48.0,30.05],[47.95,29.55],[48.1,29.3],[48.4,28.55],[48.85,27.6],[49.55,27.1],[49.95,26.75],[50.15,26.35],[50.2,25.95],[50.45,25.5],[50.6,25.0],[50.8,24.75],
-    [50.85,25.0],[50.75,25.5],[51.0,26.0],[51.25,26.15],[51.55,25.9],[51.6,25.3],[51.55,24.95],[51.45,24.6],[51.6,24.25],[52.0,24.05],[52.6,24.2],[53.1,24.1],[53.6,24.05],
-    [54.0,24.15],[54.4,24.45],[54.7,24.75],[55.1,25.05],[55.35,25.3],[55.6,25.55],[55.95,25.8],[56.1,26.05],[56.25,26.3],[56.4,26.38],[56.35,26.2],[56.27,25.62],[56.35,25.12],
-    [56.36,25.0],[56.75,24.37],[57.9,23.7],[58.6,23.62],[58.9,23.25],[59.55,22.57],[59.8,22.5],[59.5,22.0],[58.8,20.6],[58.7,20.3],[57.85,18.95],[56.6,18.0],[55.4,17.6],
-    [54.1,17.0],[53.1,16.65],[52.2,15.6],[49.1,14.5],[47.5,13.6],[45.5,13.0],[45.0,12.8],[43.5,12.7],[43.25,13.3],[42.95,14.8],[42.7,15.7],[42.55,16.9],[41.7,18.0],[40.8,19.4],
-    [40.2,20.2],[39.15,21.5],[39.0,22.8],[38.5,23.6],[38.05,24.1],[37.25,25.0],[36.45,26.25],[35.7,27.35],[35.2,28.05],[34.9,28.6],[35.0,29.5],[34.9,29.5],[34.65,28.9],
-    [34.45,28.2],[34.3,27.9],[33.8,27.25],[34.9,25.07],[35.48,23.95],[36.6,22.2],[37.22,19.6],[37.33,19.1],[38.4,18.0],[39.45,15.6],[40.2,15.0],[42.75,13.0],[43.3,12.45],
-    [43.15,11.6],[45.0,10.45],[47.5,11.1],[49.2,11.3],[51.27,11.83],[51.3,10.0],[63.5,10.0],[63.5,25.1],[62.3,25.1],[61.6,25.2],[60.6,25.3],[59.5,25.4],[57.77,25.65],
-    [57.3,25.9],[57.0,26.8],[56.27,27.18],[55.6,26.85],[54.88,26.56],[54.2,26.7],[53.4,27.0],[52.6,27.4],[51.4,27.9],[50.83,28.97],[50.4,29.6],[50.1,30.1],[49.6,30.0],[48.6,29.95]];
-  var ISLANDS = [[[50.45,26.25],[50.65,26.25],[50.62,25.8],[50.45,25.85]]];   // Bahrain
-  var LABELS = [['UAE', 23.5, 54.2], ['OMAN', 20.6, 56.6], ['SAUDI ARABIA', 23.6, 45.0], ['QATAR', 25.0, 51.0], ['IRAN', 29.4, 55.5], ['YEMEN', 15.6, 47.0]];
-  function inside(x, y, poly) { var c = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) { var a = poly[i], b = poly[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+  // Land mask (Natural Earth 1:50m land, public domain) rasterised at 0.4° over lon -5–90, lat -25–56.
+  // Bit i = row-major cell (row 0 = north). Drawn as a dot matrix; accuracy is regional.
+  var MASK = { W: 238, H: 203, R: 0.4, lon0: -5, lat1: 56, bits: null, b64: 'fwAAAB7uAAD+//////////////////////////+/fwAAAN8ZAAD/////////////////////////////HwAAwMkAAMD////////////////////////////DDwAA4AAAHv/////////////////////////////wDwAA+Djw/////////////////////////////z/4AwAA/5///////////////////////////////y/+AQD///////////////////////////////////t/APj///////////////////////////////////z/Af//////////////////////////////////P/9/4P////////////////////////////////////8H/P//////////////////////////////////g/8A/v///////////////////////////////////n/+////////////////////////////////////g8D///////////////////////////////////8PAPD///////////////////////////////////8DAP////////////////////////////////////8A4////////////////////////////////////z+A/////////////////////////////////////+/3//////////////////////////////////////P///////////////////////////////////////j/////////////////////////////////////P/D/////////////////////////////////////D/j//////////////z/8/////P//////////////A/z///////////+P/+D///8H+P//////////////APz////////////xH/D//38A/v////////////8/AP///////////z/AA/7//weA//////////////8PgP///3/8/////wf8mf//fwDo//////////////8D+P///z/2/////wF8+P//D8D///////////////8A/v///wf8////HwAD+P//Aez//////////////z+A//9//AP/////AwAA8P//Afz//////////////w/g//8P/AH/////AAAA+P//AP/////////////////8/3gA/gH+//8fAAAA+P8fgP//////////////////DwCAf4D///8DAAAA+P8HwP//////////////////AwDCPwD///8AAAAA/P8DwP//////////////////AMDAHwD//z8AAAAA/v8B8P////////////////8/ADDgf4D//x8AfwCA//8A5P////////////////8DAADgH+D//w/wfwDw/38A8f///////////////x8AAAbgP/j///z//7n//z8A+P///////////////wMA4AHAP/4PCP7//////x/g////////////////fwAAcADwmH8A/////////wP8////////////////DwgAHAAwwD/A/////////wD8////////////////AwYABwAc4A/g////////P4D/////////////////AABgAAAG4Af0////////B4D///////////////8/AAAAAMAA+Af9////////AeD///////////////8HAAAAABCAyKH///////9/APj///////////////8BAAAA/AFAT6D///////8fAP7//////////////w8AAAAAPACAJeD///////8/gP///////////////wMAQOIAHADAIOD///////8fwP//////////////AQD8//8AAAAQQODxg/////////////////////8/APj//x8AAAAAABF48P////////////////////8PgP///wcAAAAAEAAA/P////////////////////8D+P///wMAAAAWAAAI/////////////////////////////wAAAAAMAODD////////////////////////////HwAAAAAAAADw////////////////////////////AwAAAAAAAAD8////////////////////////////AgAAAAAAAID/////////////////////////////AAAAAAAAAOD/////////////////////////////AAAAAAAAAPz/////////////////////////////DwDwAwAAAP//////////////////////////////HwD+AQAAwP//////////////////////////////B8D/BwAA+P//////////////////////////////A+D/P8AD////////////////////////////////H/j///z/////////////////////////////////H///////////////////////////////////////////////////f/3/////////////////////////////////////B/////////////////////////////////v/////gP///////////////////////////////97///9/wP//////////////////////////////f/////8/8P//////////////////////////////v/////8P+P//////////////////////////////D/7///8H+P//////////////////////////////B/////8D/P//////////////////////////////wf////8B/Pj/////////////////////////////4P////8ACP7///////////////////////////8/8P///z8AoP////////////////////////////8f/P///08AxP////////////////////////////8H/v///x+AAfz/+f////////////////////////8D/////wVwAAAA/v/////////////////////////A/////wE+AAAA/v///////////////////////3/g/////8AfAACA/////////////////////////x/w//////8fAACA/////////////////////////wf4//////8/AADA/////////////////////////wP8//////8PAADg/v///////////////////////wH///////8HAADA/////////////////////////8D///////8DAAD+/f//////////////////////f/D//////38AAAB//////7/3////////////////H/z//////x8AAIDf/////wP8////////////////B/7//////wMAAMDj/////wD/////////////////g///////fwAAAAD4////P8D///////////////9/gP//////BwAAAAD/////B/D///////////////8/wP//////AQAAAMD///9/APz///////////////8P4P////9/AAAAAPD///8HAP////////////////8D+P////8fAAAAAPj///8AwP////////////////8B/P////8AAAAAAP7//x8A8P////////////////8A/////z8AAAAAgP///wMA/P///////////////3+A/////wEAAAAA4P//fwAA/////////////////z/A////fwAAAAAA+P//DwDA/////////////////w/g////CwAAAAAA/P//AADw/////////////////wP4//8fAAAAAAAA//8/AAD8/////////////////wH8//8BAAAAAADA//8DAAD/////////////////f4H//38AAAAAAADg/z8AAMD/////////////////P+D//w8AAAAAAAD4/wcAAPD/////////////////H/D/fwAAAAAAAAD8/wEAAPz/////////////////H/z/AwAAAAAAAAD/fwAAAP//////////////////D/9/AAAAAAAAAID/HwAAwP//////////////////h/8BAAAAAAAAAOD/BwAA8P//////////////////4wcAAAAAAAAAAPj/AQAA/P//////////////////eQAAAAAAAAAAAP5/AAAA////////////////////AAAADAAAAAAAAP8fAADA//////////////////9/AAAAAAAAAAAAwP8DAADw//////////////////8PAIABAAAAAAAA4P8AAAD8//////////////////8HADwAAAAAAAAA8D8AAAD///////////////////8D/A8AAAAAAAAA/A8AAMD////////////////////x/wMAAAAAAAAA/gMAAPD//////////////////////wAAAAAAAACAfwAAAPz/////////////////////PwAAAAAAAADgTwAAAP//////////////////////DwAAAAAAAAD4IwAAwP//////////////////////AQAAAAAAAAA8HAAA8P////////////////////8/AAAAAAAAAAAODwAA/P////////////////////8PAAAAAAAAAADBAwAA//////////////////////8BAAAAAAAAAADwAQDA/////////////////////38AAAAAAAAAAAB8AADw/////////////////////w8AAAAAAAAAAAAfAAD8/////////////////////wEAAAAAAAAAAMAHAAD//wD/////////////////fwAAAAAAAAAAAOAAAMD/H4D/////////////////HwAAAAAAAAAAAAAAAPB/AMD/////////////////AwAAAAAAAAAAAAAAAAAHAPD///////////////9/AAAAAAAAAAAAAAAAAAAAAJj9//////////////8fAAAAAAAAAAAAAAAAAAAAAAD+//////////////8DAAAAAAAAAAAAAAAAAAAAAAD//////////////38AAAAAAAAAAAAAAAAAAAAAAID//////////////w8AAAAAAAAAAAAAAAAAAAAAAOD//////////////wEAAAAAAAAAAAAAAAAAAAAAAPj/////////////PwAAAAAAAAAAAAAAAAAAAAAAAP7/////////////BwAAAAAAAAAAAAAAAAAAAAAAgP////////////9/AAAAAAAAAAAAAAAAAAAAAAAA8P////////////8HAAAAAAAAAAAAAAAAAAAAAAAA/P////////////8AAAAAAAAAAAAAAAAAAAAAAAAA/v///////////x8AAAAAAAAAAAAAAAAAAAAAAACA/////////////wMAAAAAAAAAAAAAAAAAAAAAAADw////////////fwAAAAAAAAAAAAAAAAAAAAAAAAD+////////////DwAAAAAAAAAAAAAAAAAAAAAAAID/////////////AQAAAAAAAAAAAAAAAAAAAAAAAMD///////////9/AAAAAAAAAAAAAAAAAAAAAAAAAPD///////////8PAAAAAAAAAAAAAAAAAAAAAAAAAPz///////////8BAAAAAAAAAAAAAAAAAAAAAAAAAP7//////////x8AAAAAAAAAAAAAAAAAAAAAAAAAAP///////////wcAAAAAAAAAAAAAAAAAAAAAAAAAgP///////////wAAAAAAAAAAAAAAAAAAAAAAAAAAwP//////////PwAAAAAAAAAAAAAAAAAAAAAAAAAA4P//////////DwAAAAAAAAAAAAAAAAAAAAAAAAAA8P//////////AQAAAAAAAAAAAAAAAAAAAAAAAAAA+P////////8/AAAAAAAAAAAAAAAAAAAAAAAAAAAA/v////////8PAAAAAAAAAAAAAAAAAAAAAAAAAACA//////////8DAAAAAAAAAAAAAAAAAAAAAAAAAADg//////////8BAAAAAAAAAAAAAAAAAAAAAAAAAADw/////////z8AAAAAAAAAAAAAAAAAAAAAAAAAAAD4/////////x8AAAAAAAAAAAAAAAAAAAAAAAAAAAD+/////////wcAAAAAAAAAAAAAAAAAAAAAAAAAAID//////////wEAAAAAAAAAAAAAAAAAAAAAAAAAAMD/////////fwAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/////////HwAAAAAAAAAAAAAAAAAAAAAAAAAAAP7/////////BwAAAAAAAAAAAAAAAAAAAAAAAAAAgP//////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAwP//////////AAAAAAAAAAAAAAAAAAAAAAAAAAAA8P////////9/AAAAAAAAAAAAAAAAAAAAAAAAAAAA+P////////8/AAAAAAAAAAAAAAAAAAAAAAAAAAAA/v////////8PAAAAAAAAAAAAAAAAAAAAAAAAAACA//////////8DAAAAAAAAAAAAAAAAAAAAAAAAAADg//////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAD4/////////z+AAAgAAAAAAAAAAAAAAAAAAAAAAAD//////////w8AAAYAAAAAAAAAAAAAAAAAAAAAAOD//////////wMAgAEAAAAAAAAAAAAAAAAAAAAAAPz//////////wAA8AAAAAAAAAAAAAAAAAAAAAAAAP//////////PwAAPwAAAAAAAAAAAAAAAAAAAAAA4P//////////DwDADwAAAAAAAAAAAAAAAAAAAAAA+P//////////BwDwAwAAAAAAAAAAAAAAAAAAAAAA/v//////////AAD+AAAAAAAAAAAAAAAAAAAAAACA//////////8/AOB/AAAAAAAAAAAAAAAAAAAAAADw//////////8HAP4HAAAAAAAAAAAAAAAAAAAAAAD8//////////8B8P8BAAAAAAAAAAAAAAAAAAAAAAD//////////x8A/H8AAAAAAAAAAAAAAAAAAAAAAMD//////////wOA/w8AAAAAAAAAAAAAAAAAAAAAAPD/////////HwDw/wMAAAAAAAAAAAAAAAAAAAAAAPz/////////AQD4/wAAAAAAAAAAAAAAAAAAAAAAAP////////9/AAD+PwAAAAAAAAAAAAAAAAAAAAAAgP////////8PAID/DwAAAAAAAAAAAAAAAAAAAAAAwP////////8AAOD/AQAAAAAAAAAAAAAAAAAAAAAA8P///////x8AAPB/AAAAAAAAAAAAAAAAAAAAAAAA+P///////wEAAPwfAAAAAAAAAAAAAAAAAAAAAAAA/v//////fwAAgP8DAAABAAAAAAAAAAAAAAAAAAAA////////PwAA4P8AAAAAAAAAAAAAAAAAAAAAAADA////////DwAA/D8AgAAAAAAAAAAAAAAAAAAAAADg////////AwCA/wcAAAAAAAAAAAAAAAAAAAAAAADw////////AQDg/wEAAAAAAAAAAAAAAAAAAAAAAAD8//////9/AAD4fwAAAAAAAAAAAAAAAAAAAAAAAAD+//////8fAAD+DwAAAAAAAAAAAAAAAAAAAAAAAID///////8HAID/AwAAAAAAAAAAAAAAAAAAAAAAAOD///////8BAMD/AAAAAAAAAAAAAAAAAAAAAAAAAPj//////38AAPAfAAAAAAAAAAAAAAAAAAAAAAAAAP7//////x8AAPwHAAAAAAAAAAAAAAAAAAAAAAAAgP///////wMAAP8BAAAAAAAAAAAAAAAAAAAAAAAAwP//////PwAAgD8AAAAAAAAAAAAAAAAAAA==' };
+  function isLand(lon, lat) {
+    if (!MASK.bits) { var bin = global.atob(MASK.b64), u = new Uint8Array(bin.length); for (var q = 0; q < bin.length; q++) u[q] = bin.charCodeAt(q); MASK.bits = u; }
+    var c = Math.floor((lon - MASK.lon0) / MASK.R), r = Math.floor((MASK.lat1 - lat) / MASK.R);
+    if (c < 0 || r < 0 || c >= MASK.W || r >= MASK.H) return false;
+    var i = r * MASK.W + c; return (MASK.bits[i >> 3] >> (i & 7)) & 1;
+  }
   function presence() {
     var sec = $('.ch-map'); if (!sec) return;
     var stage = $('[data-map]', sec), cv = $('[data-map-canvas]', sec), ctx = cv.getContext('2d'), pins = $$('[data-pin]', sec);
-    var B = { lon0: 33.8, lon1: 62.2, lat0: 12.2, lat1: 31.2 }, CL = Math.cos(22 * Math.PI / 180), W = 0, H = 0, dpr = 1, dots = [], t0 = null, sel = 0;
+    var B = { lon0: -5, lon1: 90, lat0: -25, lat1: 56 }, CL = Math.cos(18 * Math.PI / 180), W = 0, H = 0, dpr = 1, dots = [], t0 = null, sel = 0;
     var hq = pins[0];
     function proj(lon, lat) { return [(lon - B.lon0) / (B.lon1 - B.lon0) * W, (B.lat1 - lat) / (B.lat1 - B.lat0) * H]; }
     function layout() {
       W = stage.clientWidth; H = Math.round(W * ((B.lat1 - B.lat0) / ((B.lon1 - B.lon0) * CL))); stage.style.height = H + 'px';
       dpr = Math.min(2, global.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      var step = W < 600 ? 0.36 : 0.26; dots = [];
+      var step = W < 600 ? 1.25 : 0.8; dots = [];
       var hqLL = [parseFloat(hq.getAttribute('data-lon')), parseFloat(hq.getAttribute('data-lat'))];
-      for (var lat = B.lat1; lat > B.lat0; lat -= step) for (var lon = B.lon0; lon < B.lon1; lon += step / CL * 0.86) {
-        var land = !inside(lon, lat, SEA) || ISLANDS.some(function (p) { return inside(lon, lat, p); });
-        if (!land) continue; var p = proj(lon, lat), d = Math.hypot(lon - hqLL[0], lat - hqLL[1]);
-        dots.push([p[0], p[1], d, clamp(1 - d / 3.2, 0, 1)]);
+      for (var lat = B.lat1 - step / 2; lat > B.lat0; lat -= step) for (var lon = B.lon0 + step / 2; lon < B.lon1; lon += step / CL * 0.86) {
+        if (!isLand(lon, lat)) continue; var p = proj(lon, lat), d = Math.hypot(lon - hqLL[0], lat - hqLL[1]);
+        dots.push([p[0], p[1], d, clamp(1 - d / 14, 0, 1)]);
       }
       pins.forEach(function (b) { var p = proj(parseFloat(b.getAttribute('data-lon')), parseFloat(b.getAttribute('data-lat'))); b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px'; b.__p = p; });
     }
     function draw(now) {
       var k = t0 == null ? 0 : reduced ? 99 : (now - t0) / 1000;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      var r = Math.max(1.5, W / 560);
+      var r = Math.max(1.3, W / 620);
       for (var i = 0; i < dots.length; i++) {
-        var d = dots[i], a = clamp((k * 14 - d[2]) / 3, 0, 1); if (a <= 0) continue;
-        var g = d[3]; ctx.fillStyle = 'rgba(' + Math.round(170 - 23 * g) + ',' + Math.round(198 + 32 * g) + ',' + Math.round(218 + 5 * g) + ',' + ((0.4 + 0.42 * g) * a) + ')';
+        var d = dots[i], a = clamp((k * 50 - d[2]) / 10, 0, 1); if (a <= 0) continue;
+        var g = d[3]; ctx.fillStyle = 'rgba(' + Math.round(170 - 23 * g) + ',' + Math.round(198 + 32 * g) + ',' + Math.round(218 + 5 * g) + ',' + ((0.34 + 0.48 * g) * a) + ')';
         ctx.beginPath(); ctx.arc(d[0], d[1], r * 0.62, 0, 6.283); ctx.fill();
       }
-      ctx.font = '600 ' + Math.max(9, W / 95) + 'px Inter, system-ui, sans-serif'; ctx.textAlign = 'center';
-      LABELS.forEach(function (l) { var p = proj(l[2], l[1]); ctx.fillStyle = 'rgba(200,220,235,' + (0.32 * clamp(k - 0.8, 0, 1)) + ')'; ctx.fillText(l[0].split('').join(String.fromCharCode(8202)), p[0], p[1]); });
       var hp = hq.__p;
       pins.forEach(function (b, i) {
-        if (!i) return; var on = clamp((k - 1.0 - i * 0.22) / 0.9, 0, 1); if (on <= 0) return;
-        var p = b.__p, mx = (hp[0] + p[0]) / 2, my = (hp[1] + p[1]) / 2 - Math.hypot(p[0] - hp[0], p[1] - hp[1]) * 0.22;
-        ctx.strokeStyle = i === sel ? 'rgba(242,194,48,.85)' : 'rgba(79,216,207,.5)'; ctx.lineWidth = i === sel ? 1.6 : 1;
+        if (!i) return; var on = clamp((k - 0.9 - i * 0.14) / 0.9, 0, 1); if (on <= 0) return;
+        var p = b.__p, dx = p[0] - hp[0], dy = p[1] - hp[1], L = Math.hypot(dx, dy) || 1, bend = L * 0.18,
+          mx = (hp[0] + p[0]) / 2 + dy / L * bend * (dx < 0 ? 1 : -1), my = (hp[1] + p[1]) / 2 - Math.abs(dx / L) * bend;
+        if (b.classList.contains('pin--region')) {   // regions: a soft dashed area, not a point
+          ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(147,230,223,' + (0.45 * on) + ')'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(18, W / 22), 0, 6.283); ctx.stroke(); ctx.restore();
+        }
+        ctx.strokeStyle = i === sel ? 'rgba(242,194,48,.9)' : 'rgba(79,216,207,.55)'; ctx.lineWidth = i === sel ? 1.7 : 1.05;
         ctx.beginPath(); ctx.moveTo(hp[0], hp[1]);
-        var N = 40; for (var s = 1; s <= N * on; s++) { var u = s / N, x = (1 - u) * (1 - u) * hp[0] + 2 * (1 - u) * u * mx + u * u * p[0], y = (1 - u) * (1 - u) * hp[1] + 2 * (1 - u) * u * my + u * u * p[1]; ctx.lineTo(x, y); }
+        var N = 48; for (var s = 1; s <= N * on; s++) { var u = s / N, x = (1 - u) * (1 - u) * hp[0] + 2 * (1 - u) * u * mx + u * u * p[0], y = (1 - u) * (1 - u) * hp[1] + 2 * (1 - u) * u * my + u * u * p[1]; ctx.lineTo(x, y); }
         ctx.stroke();
         if (on >= 1 && !reduced) {   // a single travelling pulse per link
-          var u2 = ((k * 0.35 + i * 0.17) % 1), x2 = (1 - u2) * (1 - u2) * hp[0] + 2 * (1 - u2) * u2 * mx + u2 * u2 * p[0], y2 = (1 - u2) * (1 - u2) * hp[1] + 2 * (1 - u2) * u2 * my + u2 * u2 * p[1];
+          var u2 = ((k * 0.3 + i * 0.13) % 1), x2 = (1 - u2) * (1 - u2) * hp[0] + 2 * (1 - u2) * u2 * mx + u2 * u2 * p[0], y2 = (1 - u2) * (1 - u2) * hp[1] + 2 * (1 - u2) * u2 * my + u2 * u2 * p[1];
           ctx.fillStyle = 'rgba(201,251,246,' + (0.8 * Math.sin(Math.PI * u2)) + ')'; ctx.beginPath(); ctx.arc(x2, y2, 1.8, 0, 6.283); ctx.fill();
         }
       });
-      pins.forEach(function (b, i) { b.classList.toggle('is-in', k > 0.6 + i * 0.22); });
+      pins.forEach(function (b, i) { b.classList.toggle('is-in', k > 0.5 + i * 0.14); });
       if (visible) requestAnimationFrame(draw);
     }
     var visible = false;
@@ -2394,6 +2501,17 @@ html, body { margin: 0; background: #04121f; }
   function onScroll() { site.classList.toggle('is-scrolled', window.scrollY > 40); } window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
   var burger = site.querySelector('.amro-burger');
   burger.addEventListener('click', function () { var o = burger.getAttribute('aria-expanded') !== 'true'; burger.setAttribute('aria-expanded', String(o)); burger.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); site.classList.toggle('nav-open', o); });
+  // header dropdowns: open / close on click or tap too (hover still works on desktop)
+  var navLis = site.querySelectorAll('.amro-nav li');
+  site.querySelectorAll('.amro-nav button[aria-haspopup]').forEach(function (b) {
+    b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function (e) { e.stopPropagation(); var li = b.parentNode, o = !li.classList.contains('is-open'); navLis.forEach(function (x) { x.classList.remove('is-open'); var bb = x.querySelector('button'); if (bb) bb.setAttribute('aria-expanded', 'false'); }); li.classList.toggle('is-open', o); b.setAttribute('aria-expanded', String(o)); });
+  });
+  document.addEventListener('click', function () { navLis.forEach(function (x) { x.classList.remove('is-open'); }); });
+  window.addEventListener('scroll', function () { navLis.forEach(function (x) { x.classList.remove('is-open'); }); }, { passive: true });
+  site.querySelectorAll('.amro-menu a').forEach(function (a) { a.addEventListener('click', function () { navLis.forEach(function (x) { x.classList.remove('is-open'); }); }); });
+  // links to the other pages keep ?embed=1 so the Odoo iframe stays header-less
+  if (document.documentElement.classList.contains('amro-embed')) document.querySelectorAll('a[data-keep-embed]').forEach(function (a) { var u = a.getAttribute('href'); a.setAttribute('href', u + (u.indexOf('?') < 0 ? '?' : '&') + 'embed=1'); });
   site.querySelectorAll('.amro-drawer a').forEach(function (a) { a.addEventListener('click', function () { if (site.classList.contains('nav-open')) burger.click(); }); });
 })();
 </script>

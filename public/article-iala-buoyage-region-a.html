@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IALA Maritime Buoyage System — Region A | AMRO News</title>
+<meta name="description" content="How IALA Region A buoy marks work, why physical buoys still matter, and the limits of GPS, AIS and virtual buoyage when satellite signals are disrupted.">
+<meta name="theme-color" content="#04121f">
+<style>
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("static/fonts/Inter-Regular.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url("static/fonts/Inter-Medium.woff") format("woff"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("static/fonts/Inter-SemiBold.woff") format("woff"); }
+@font-face { font-family: "Inter Display"; font-weight: 600; font-display: swap; src: url("static/fonts/InterDisplay-SemiBold.woff") format("woff"); }
+/* AMRO inner pages (projects, articles): same tokens as the homepage, no 3D. */
+:root {
+  --navy-950: #04121f; --navy-900: #071c30; --navy-800: #0c2a45; --ocean-600: #1b5a86; --cyan-400: #5fd6cf; --cyan-300: #93e6df; --yellow: #f2c230;
+  --ink: #ffffff; --ink-2: rgba(234, 243, 248, .86); --ink-3: rgba(214, 229, 238, .66);
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; --display: "Inter Display", "Inter", "Segoe UI", system-ui, sans-serif;
+  --pad: clamp(20px, 3.4vw, 64px); --ease: cubic-bezier(.22, .61, .36, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--navy-950); }
+body { font: 400 16px/1.65 var(--font); color: var(--ink-2); -webkit-font-smoothing: antialiased; }
+a { color: var(--cyan-300); }
+img { max-width: 100%; display: block; }
+
+.pg-head { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 74px; padding: 0 var(--pad); background: rgba(4, 18, 31, .92); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.pg-logo { display: block; width: 130px; height: 40px; }
+.pg-logo span { display: block; width: 100%; height: 100%; background: #fff; -webkit-mask: var(--amro-logo) left center / contain no-repeat; mask: var(--amro-logo) left center / contain no-repeat; }
+.pg-back, .pg-cta { display: inline-flex; align-items: center; gap: 10px; font: 500 14px/1 var(--font); color: var(--ink-2); text-decoration: none; }
+.pg-back svg, .pg-cta svg { width: 14px; height: 14px; }
+.pg-back:hover { color: #fff; }
+.pg-cta { padding: 12px 18px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 999px; color: #fff; }
+.pg-cta:hover { background: #fff; color: var(--navy-950); }
+.amro-embed .pg-head { display: none; }
+.pg-crumb { display: none; }
+.amro-embed .pg-crumb { display: inline-flex; margin-bottom: 26px; }
+
+.pg-hero { padding: clamp(70px, 12vh, 130px) var(--pad) clamp(40px, 6vh, 70px); max-width: 1500px; margin: 0 auto; }
+.kicker { margin: 0 0 18px; font: 600 12px/1 var(--font); letter-spacing: .22em; text-transform: uppercase; color: var(--cyan-300); }
+h1 { margin: 0 0 22px; font: 600 clamp(34px, 4vw, 66px)/1.04 var(--display); letter-spacing: -.03em; color: #fff; max-width: 20ch; }
+.pg-hero p.lead { margin: 0; max-width: 62ch; font-size: clamp(16px, 1.15vw, 19px); color: var(--ink-2); }
+
+/* projects page */
+.prj-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
+.prj-filter button { font: 500 14px/1 var(--font); color: var(--ink-2); background: none; border: 1px solid rgba(255, 255, 255, .22); border-radius: 999px; padding: 11px 18px; cursor: pointer; }
+.prj-filter button[aria-pressed="true"] { background: #fff; color: var(--navy-950); border-color: #fff; }
+.prj-group { max-width: 1500px; margin: 0 auto; padding: 0 var(--pad) clamp(60px, 9vh, 100px); }
+.prj-group[hidden] { display: none; }
+.prj-group__head { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 26px 0; border-top: 1px solid rgba(255, 255, 255, .14); margin-bottom: 26px; }
+.prj-group__head h2 { margin: 0; font: 600 clamp(24px, 2vw, 34px)/1.1 var(--display); color: #fff; letter-spacing: -.02em; }
+.prj-group__head span { font: 600 12px/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); }
+.prj-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2vw, 32px); }
+.prj-card { display: flex; flex-direction: column; background: rgba(255, 255, 255, .03); border: 1px solid rgba(255, 255, 255, .08); border-radius: 4px; overflow: hidden; }
+.prj-card figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
+.prj-card figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.prj-card:hover figure img { transform: scale(1.04); }
+.prj-card__body { padding: 20px 22px 24px; display: flex; flex-direction: column; flex: 1; }
+.prj-meta { display: flex; flex-wrap: wrap; gap: 8px 14px; margin: 0 0 12px; font: 600 11px/1.3 var(--font); letter-spacing: .14em; text-transform: uppercase; }
+.prj-meta .cat { color: var(--yellow); } .prj-meta .loc { color: var(--ink-3); }
+.prj-card h3 { margin: 0 0 10px; font: 600 21px/1.2 var(--display); color: #fff; }
+.prj-card p { margin: 0 0 18px; font-size: 15px; color: var(--ink-3); }
+.prj-card .work { font-size: 14px; color: var(--ink-2); margin-bottom: 20px; }
+.prj-card .work b { display: block; font: 600 11px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan-300); margin-bottom: 6px; }
+.prj-card a { margin-top: auto; font: 500 14px/1 var(--font); color: #fff; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+.prj-card a svg { width: 14px; height: 14px; }
+.pg-contact { max-width: 1500px; margin: 0 auto clamp(60px, 10vh, 120px); padding: clamp(36px, 5vw, 64px) var(--pad); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; border-top: 1px solid rgba(255, 255, 255, .14); }
+.pg-contact h2 { margin: 0 0 8px; font: 600 clamp(24px, 2.2vw, 38px)/1.1 var(--display); color: #fff; }
+.pg-contact p { margin: 0; color: var(--ink-3); }
+.pg-contact .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font: 600 15px/1 var(--font); text-decoration: none; }
+.btn--light { background: #fff; color: var(--navy-950); } .btn--line { border: 1px solid rgba(255, 255, 255, .35); color: #fff; }
+.prj-note { max-width: 1500px; margin: -40px auto 60px; padding: 0 var(--pad); font-size: 13px; color: var(--ink-3); }
+
+/* article page */
+.art { max-width: 820px; margin: 0 auto; padding: clamp(60px, 10vh, 110px) var(--pad) 40px; }
+.art .meta { display: flex; gap: 16px; margin: 0 0 18px; font: 600 12px/1 var(--font); letter-spacing: .16em; text-transform: uppercase; color: var(--yellow); }
+.art .meta time { color: var(--ink-3); }
+.art h1 { max-width: none; font-size: clamp(32px, 3.4vw, 54px); }
+.art .intro { font-size: clamp(17px, 1.3vw, 20px); color: var(--ink); margin: 0 0 34px; }
+.art figure.cover { margin: 0 0 40px; border-radius: 4px; overflow: hidden; aspect-ratio: 16 / 9; }
+.art figure.cover img { width: 100%; height: 100%; object-fit: cover; }
+.art h2 { margin: 44px 0 14px; font: 600 clamp(22px, 1.8vw, 30px)/1.2 var(--display); color: #fff; letter-spacing: -.015em; }
+.art h3 { margin: 28px 0 10px; font: 600 18px/1.3 var(--font); color: #fff; }
+.art p, .art li { color: var(--ink-2); }
+.art ul { padding-left: 20px; } .art li { margin-bottom: 8px; }
+.art .callout { margin: 34px 0; padding: 22px 24px; border-left: 3px solid var(--yellow); background: rgba(255, 255, 255, .04); }
+.art .callout p { margin: 0; }
+.art table { width: 100%; border-collapse: collapse; margin: 18px 0 30px; font-size: 14.5px; }
+.art th, .art td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.art th { font: 600 12px/1.3 var(--font); letter-spacing: .1em; text-transform: uppercase; color: var(--cyan-300); }
+.chart { margin: 30px 0 40px; padding: 22px; background: #f4f6f7; border-radius: 6px; }
+.chart svg { width: 100%; height: auto; display: block; }
+.chart figcaption { margin-top: 12px; font-size: 13px; color: #36505f; }
+.art-more { max-width: 820px; margin: 0 auto 90px; padding: 30px var(--pad) 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+.art-more h2 { font: 600 13px/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--ink-3); margin: 0 0 16px; }
+.art-more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.art-more a { color: #fff; text-decoration: none; font: 500 17px/1.35 var(--display); }
+.art-more a:hover { color: var(--cyan-300); }
+
+.pg-foot { padding: 30px var(--pad); border-top: 1px solid rgba(255, 255, 255, .08); display: flex; flex-wrap: wrap; gap: 10px 30px; justify-content: space-between; font-size: 13px; color: var(--ink-3); }
+.pg-foot a { color: var(--ink-2); text-decoration: none; }
+
+@media (max-width: 1000px) { .prj-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .prj-grid { grid-template-columns: 1fr; } .pg-contact { grid-template-columns: 1fr; }
+  .pg-head { height: 64px; } .pg-logo { width: 110px; } .pg-cta { display: none; }
+  .art th, .art td { padding: 8px 6px; font-size: 13px; }
+}
+@media (max-width: 760px) { .chart { overflow-x: auto; padding: 14px; } .chart svg { min-width: 760px; } }
+
+:root { --amro-logo: url("static/img/amro-logo-white.png"); }
+</style>
+<script>if (/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.classList.add('amro-embed');</script>
+
+</head>
+<body>
+<header class="pg-head">
+  <a class="pg-logo" href="index.html" data-keep-embed aria-label="AMRO Marine | Environment, home"><span aria-hidden="true"></span></a>
+  <a class="pg-back" href="index.html" data-keep-embed><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Back to home</a>
+  <a class="pg-cta" href="index.html#ch-14" data-keep-embed>Contact us <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+</header>
+
+<main>
+<article class="art">
+<a class="pg-back pg-crumb" href="index.html#ch-13" data-keep-embed><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Back to News</a>
+<p class="meta"><span>Aids to Navigation</span><time datetime="2026-12">December 2026</time></p>
+<h1>IALA Maritime Buoyage System — Region A</h1>
+<p class="intro">Every buoy at sea is part of a shared visual language. Here is how the IALA Region A system works, and why physical buoys remain essential when satellite navigation can no longer be taken for granted.</p>
+<figure class="cover"><img src="static/img/ch/aton-special-mark.webp" alt="Yellow special-mark buoy at sea" decoding="async"></figure>
+<h2>One system, two regions</h2>
+<p>The IALA Maritime Buoyage System gives mariners a single, predictable way to read the water. Shape, colour, topmark and light character together tell a navigator where safe water is, and which side of a mark to pass. The system is split into two regions that differ only in the colour of their lateral marks. <strong>Region A</strong> covers Europe, Africa, the Middle East including the GCC, and most of Asia and Oceania. <strong>Region B</strong> covers the Americas, Japan, Korea and the Philippines.</p>
+<figure class="chart"><svg viewBox="0 0 1110 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="iala-t"><title id="iala-t">IALA Maritime Buoyage System, Region A: main buoy marks</title><style>.t1{font:600 13px Inter,Arial,sans-serif;fill:#0b2236}.t2{font:400 11px Inter,Arial,sans-serif;fill:#3e5666}</style><rect x="0" y="236" width="1110" height="2" fill="#c9d3d9"/><text x="10" y="22" class="t1">LATERAL MARKS</text><text x="230" y="22" class="t1">CARDINAL MARKS</text><text x="670" y="22" class="t1">OTHER MARKS</text><path d="M10 30 H210 M230 30 H650 M670 30 H1100" stroke="#9fb0ba" stroke-width="1"/><path d="M20 60 H200" stroke="#3e5666" stroke-width="1.2" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#3e5666"/></marker></defs><text x="110" y="52" text-anchor="middle" class="t2">Direction of buoyage (entering from sea)</text><clipPath id="cchkhln"><path d="M44 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#cchkhln)"><rect x="38" y="150" width="44" height="66.5" fill="#d42a2a"/></g><path d="M44 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="32" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="58.5" y="124" width="3" height="26" fill="#334"/><rect x="52" y="104" width="16" height="16" fill="#d42a2a"/><text x="60" y="262" text-anchor="middle" class="t1">Port</text><text x="60" y="280" text-anchor="middle" class="t2">Red · can</text><text x="60" y="296" text-anchor="middle" class="t2">Light: red</text><clipPath id="cawg459"><path d="M154 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#cawg459)"><rect x="148" y="150" width="44" height="66.5" fill="#1d8a3e"/></g><path d="M154 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="142" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="168.5" y="124" width="3" height="26" fill="#334"/><path d="M161 120 L170 104 L179 120 z" fill="#1d8a3e"/><text x="170" y="262" text-anchor="middle" class="t1">Starboard</text><text x="170" y="280" text-anchor="middle" class="t2">Green · cone</text><text x="170" y="296" text-anchor="middle" class="t2">Light: green</text><clipPath id="cb5v85b"><path d="M264 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#cb5v85b)"><rect x="258" y="150" width="44" height="33.5" fill="#16181a"/><rect x="258" y="183" width="44" height="33.5" fill="#f2c230"/></g><path d="M264 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="252" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="278.5" y="124" width="3" height="26" fill="#334"/><path d="M271 106 L280 90 L289 106 z" fill="#16181a"/><path d="M271 124 L280 108 L289 124 z" fill="#16181a"/><text x="280" y="262" text-anchor="middle" class="t1">North cardinal</text><text x="280" y="280" text-anchor="middle" class="t2">Black over yellow</text><text x="280" y="296" text-anchor="middle" class="t2">Q / VQ</text><clipPath id="cff74hl"><path d="M374 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#cff74hl)"><rect x="368" y="150" width="44" height="22.28" fill="#16181a"/><rect x="368" y="171.78" width="44" height="22.94" fill="#f2c230"/><rect x="368" y="194.22" width="44" height="22.28" fill="#16181a"/></g><path d="M374 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="362" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="388.5" y="124" width="3" height="26" fill="#334"/><path d="M381 106 L390 90 L399 106 z" fill="#16181a"/><path d="M381 108 L390 124 L399 108 z" fill="#16181a"/><text x="390" y="262" text-anchor="middle" class="t1">East cardinal</text><text x="390" y="280" text-anchor="middle" class="t2">Black-yellow-black</text><text x="390" y="296" text-anchor="middle" class="t2">Q(3) / VQ(3)</text><clipPath id="c2uhat1"><path d="M484 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#c2uhat1)"><rect x="478" y="150" width="44" height="33.5" fill="#f2c230"/><rect x="478" y="183" width="44" height="33.5" fill="#16181a"/></g><path d="M484 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="472" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="498.5" y="124" width="3" height="26" fill="#334"/><path d="M491 90 L500 106 L509 90 z" fill="#16181a"/><path d="M491 108 L500 124 L509 108 z" fill="#16181a"/><text x="500" y="262" text-anchor="middle" class="t1">South cardinal</text><text x="500" y="280" text-anchor="middle" class="t2">Yellow over black</text><text x="500" y="296" text-anchor="middle" class="t2">Q(6)+LFl</text><clipPath id="chz34lw"><path d="M594 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#chz34lw)"><rect x="588" y="150" width="44" height="22.28" fill="#f2c230"/><rect x="588" y="171.78" width="44" height="22.94" fill="#16181a"/><rect x="588" y="194.22" width="44" height="22.28" fill="#f2c230"/></g><path d="M594 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="582" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="608.5" y="124" width="3" height="26" fill="#334"/><path d="M601 90 L610 106 L619 90 z" fill="#16181a"/><path d="M601 124 L610 108 L619 124 z" fill="#16181a"/><text x="610" y="262" text-anchor="middle" class="t1">West cardinal</text><text x="610" y="280" text-anchor="middle" class="t2">Yellow-black-yellow</text><text x="610" y="296" text-anchor="middle" class="t2">Q(9)</text><clipPath id="c537yh4"><path d="M704 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#c537yh4)"><rect x="698" y="150" width="44" height="22.28" fill="#16181a"/><rect x="698" y="171.78" width="44" height="22.94" fill="#d42a2a"/><rect x="698" y="194.22" width="44" height="22.28" fill="#16181a"/></g><path d="M704 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="692" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="718.5" y="124" width="3" height="26" fill="#334"/><circle cx="720" cy="100" r="7" fill="#16181a"/><circle cx="720" cy="117" r="7" fill="#16181a"/><text x="720" y="262" text-anchor="middle" class="t1">Isolated danger</text><text x="720" y="280" text-anchor="middle" class="t2">Black, red band</text><text x="720" y="296" text-anchor="middle" class="t2">Fl(2) white</text><clipPath id="cd4tz7a"><path d="M814 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#cd4tz7a)"><rect x="808" y="150" width="7.833333333333333" height="80" fill="#d42a2a"/><rect x="815.3333333333334" y="150" width="7.833333333333333" height="80" fill="#ffffff"/><rect x="822.6666666666666" y="150" width="7.833333333333333" height="80" fill="#d42a2a"/><rect x="830" y="150" width="7.833333333333333" height="80" fill="#ffffff"/><rect x="837.3333333333334" y="150" width="7.833333333333333" height="80" fill="#d42a2a"/><rect x="844.6666666666666" y="150" width="7.833333333333333" height="80" fill="#ffffff"/></g><path d="M814 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="802" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="828.5" y="124" width="3" height="26" fill="#334"/><circle cx="830" cy="112" r="7" fill="#d42a2a"/><text x="830" y="262" text-anchor="middle" class="t1">Safe water</text><text x="830" y="280" text-anchor="middle" class="t2">Red & white stripes</text><text x="830" y="296" text-anchor="middle" class="t2">Iso / Oc / LFl / Mo(A)</text><clipPath id="crx3m9y"><path d="M924 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#crx3m9y)"><rect x="918" y="150" width="44" height="66.5" fill="#f2c230"/></g><path d="M924 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="912" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="938.5" y="124" width="3" height="26" fill="#334"/><path d="M932 104 L948 120 M948 104 L932 120" stroke="#f2c230" stroke-width="4"/><text x="940" y="262" text-anchor="middle" class="t1">Special mark</text><text x="940" y="280" text-anchor="middle" class="t2">Yellow · X topmark</text><text x="940" y="296" text-anchor="middle" class="t2">Light: yellow</text><clipPath id="cvedmsv"><path d="M1034 150 h32 l6 66 h-44 z"/></clipPath><g clip-path="url(#cvedmsv)"><rect x="1028" y="150" width="7.833333333333333" height="80" fill="#2453c7"/><rect x="1035.3333333333333" y="150" width="7.833333333333333" height="80" fill="#f2c230"/><rect x="1042.6666666666667" y="150" width="7.833333333333333" height="80" fill="#2453c7"/><rect x="1050" y="150" width="7.833333333333333" height="80" fill="#f2c230"/><rect x="1057.3333333333333" y="150" width="7.833333333333333" height="80" fill="#2453c7"/><rect x="1064.6666666666667" y="150" width="7.833333333333333" height="80" fill="#f2c230"/></g><path d="M1034 150 h32 l6 66 h-44 z" fill="none" stroke="#334" stroke-width="1.2"/><rect x="1022" y="216" width="56" height="10" rx="2" fill="#5b6b75"/><rect x="1048.5" y="124" width="3" height="26" fill="#334"/><path d="M1050 103 V121 M1041 112 H1059" stroke="#f2c230" stroke-width="4"/><text x="1050" y="262" text-anchor="middle" class="t1">Emergency wreck</text><text x="1050" y="280" text-anchor="middle" class="t2">Blue & yellow stripes</text><text x="1050" y="296" text-anchor="middle" class="t2">Alternating Bu / Y</text></svg><figcaption>Main buoy marks of IALA Region A. Lateral marks are read in the direction of buoyage, normally when entering a harbour from seaward.</figcaption></figure>
+<h2>Reading Region A marks</h2>
+<table>
+<thead><tr><th>Mark</th><th>What it looks like</th><th>What it tells you</th></tr></thead>
+<tbody>
+<tr><td>Port lateral</td><td>Red, can-shaped or with a can topmark; red light</td><td>Keep it on your port (left) side when entering from sea</td></tr>
+<tr><td>Starboard lateral</td><td>Green, conical or with a cone topmark; green light</td><td>Keep it on your starboard (right) side when entering from sea</td></tr>
+<tr><td>Cardinal marks</td><td>Yellow and black, two black cones; white quick or very quick flashing light</td><td>Safe water lies to the named side (north, east, south or west) of the mark</td></tr>
+<tr><td>Isolated danger</td><td>Black with red bands, two black spheres; white Fl(2)</td><td>A small danger with navigable water all around it</td></tr>
+<tr><td>Safe water</td><td>Red and white vertical stripes, red sphere; white isophase, occulting, long-flash or Morse "A"</td><td>Navigable water all around, often a landfall or mid-channel mark</td></tr>
+<tr><td>Special mark</td><td>Yellow, yellow X topmark; yellow light</td><td>A special area or feature, such as a cable, outfall, exercise area or data buoy</td></tr>
+<tr><td>Emergency wreck marking</td><td>Blue and yellow vertical stripes, yellow upright cross; alternating blue and yellow light</td><td>A newly discovered wreck that is not yet shown on charts</td></tr>
+</tbody></table>
+<p>Cardinal marks are easy to remember from their topmarks: the cones point to where the black band is. Both cones up means a black top (north); both down means a black base (south); points apart means black at top and bottom (east); points together means black in the middle (west).</p>
+<h2>Why the physical buoy still matters</h2>
+<p>Modern bridges rely on GNSS (GPS and similar systems) for position, ECDIS for charts and AIS for traffic. These tools are powerful, but they all depend on radio signals. GNSS signals reach a ship extremely weakly from orbit, which makes them vulnerable to two kinds of disruption:</p>
+<ul>
+<li><strong>Jamming</strong>: noise on the same frequency drowns out the satellite signal, so the receiver loses its position fix.</li>
+<li><strong>Spoofing</strong>: false signals make the receiver report a confident but wrong position, sometimes kilometres away from the ship's true location.</li>
+</ul>
+<p>Interference of this kind has been widely reported in busy and sensitive sea areas in recent years. Spoofing is the more dangerous of the two, because the equipment may give no warning at all. A ship's position on the electronic chart can drift away from reality while every display still looks normal.</p>
+<p>A physical buoy does not depend on any of this. It can be seen by eye, detected by radar (helped by radar reflectors and RACONs) and identified by its shape, colour and light. It is an independent reference that lets a navigator cross-check the electronics, and it is often the only reliable reference when they fail.</p>
+<h2>AIS and virtual buoyage: useful, with limits</h2>
+<p>AIS can add information to aids to navigation in three ways:</p>
+<ul>
+<li><strong>Real AIS AtoN</strong>: an AIS unit fitted on the physical buoy transmits its identity, position and status.</li>
+<li><strong>Synthetic AIS AtoN</strong>: a shore station transmits AIS data on behalf of a physical buoy.</li>
+<li><strong>Virtual AIS AtoN</strong>: a mark that exists only as an AIS message, with no physical structure in the water.</li>
+</ul>
+<p>Virtual marks are valuable for temporary hazards, new wrecks or places where a buoy cannot yet be laid. But they share the weaknesses of the systems that carry them. A virtual mark is only visible on equipped displays and only if its AIS message is received. And if the ship's own GNSS position is spoofed, the ship will be shown in the wrong place relative to every electronic mark, real or virtual. AIS data can also be falsified or missed in congested radio conditions.</p>
+<div class="callout"><p>Electronic and virtual aids complement physical buoys; they do not replace them. A well-maintained, correctly positioned and clearly lit physical buoy remains the most robust safety layer for any channel or port approach.</p></div>
+<h2>How AMRO supports safe navigation</h2>
+<p>AMRO supplies, installs and maintains IALA-compliant aids to navigation across the region, from PE, elastomer and steel buoys and beacons to LED lanterns, AIS units and RACONs. Our teams combine the physical buoy with modern monitoring, so authorities can see each mark's position and status in real time while mariners keep a reliable visual reference on the water.</p>
+</article>
+<aside class="art-more"><h2>More from AMRO</h2><ul><li><a href="article-dredging-turbidity-monitoring.html" data-keep-embed>Real-time turbidity monitoring during dredging</a></li><li><a href="article-smart-aids-to-navigation.html" data-keep-embed>Smart Aids to Navigation: monitoring, data and technology</a></li></ul></aside>
+</main>
+<footer class="pg-foot"><span>© 2026 AMRO Marine | Environment · United Arab Emirates</span><span><a href="tel:+97172442077">+971 7 244 2077</a> · <a href="mailto:info@amrome.com">info@amrome.com</a></span></footer>
+<script>
+if (document.documentElement.classList.contains('amro-embed')) document.querySelectorAll('a[data-keep-embed]').forEach(function (a) {
+  var u = a.getAttribute('href'), i = u.indexOf('#'), base = i < 0 ? u : u.slice(0, i), hash = i < 0 ? '' : u.slice(i);
+  a.setAttribute('href', base + (base.indexOf('?') < 0 ? '?' : '&') + 'embed=1' + hash);
+});
+</script>
+
+</body>
+</html>
