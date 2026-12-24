@@ -601,7 +601,7 @@
     var pm = this.pMesh; gl.useProgram(pm.p); gl.uniformMatrix4fv(pm.u.uVP, false, this.VP); gl.uniform2f(pm.u.uImg, S.W, S.H); gl.uniform1f(pm.u.uTearK, cam.rest > 0.5 ? 0.0 : 9.0); gl.uniform1f(pm.u.uTime, t); gl.uniform1f(pm.u.uSwash, this.reduced ? 0.0 : 1.0);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.texBase); gl.uniform1i(pm.u.uBase, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.texMask); gl.uniform1i(pm.u.uMask, 1);
-    if (!under) { gl.bindVertexArray(this.vaoMesh); gl.drawElements(gl.TRIANGLES, this.meshCount, gl.UNSIGNED_INT, 0); this.drawPlane(); }
+    if (!under) { gl.bindVertexArray(this.vaoMesh); gl.drawElements(gl.TRIANGLES, this.meshCount, gl.UNSIGNED_INT, 0); }
     // PBR models
     gl.useProgram(pp.p); gl.uniform1f(pp.u.uMirror, 0);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.texBase); gl.uniform1i(pp.u.uTex, 3);
