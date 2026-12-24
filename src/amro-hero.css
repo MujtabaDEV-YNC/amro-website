@@ -59,7 +59,7 @@
 .amro-hero.is-showcase .amro-side-veil--r { opacity: 0; } .amro-hero.is-net .amro-side-veil--r { opacity: 1; }
 
 /* hero copy — positioned in the panorama's open sky, between the rig and the port cranes */
-.amro-copy { position: absolute; z-index: 5; left: max(var(--pad), calc(var(--ix0) + var(--is) * 372px)); top: max(116px, calc(var(--iy0) + var(--is) * 168px));
+.amro-copy { position: absolute; z-index: 5; left: max(var(--pad), calc(var(--ix0) + var(--is) * 372px)); top: max(var(--copy-min, 96px), calc(var(--iy0) + var(--is) * 140px));
   width: calc(var(--is) * 440px); min-width: 340px; will-change: transform, opacity; }
 .amro-eyebrow { margin: 0 0 calc(var(--is) * 20px); display: flex; align-items: center; gap: 14px; font: 500 max(11px, calc(var(--is) * 10px))/1 var(--font); letter-spacing: .26em; text-transform: uppercase; color: var(--cyan-300); }
 .amro-eyebrow::before { content: ""; width: 32px; height: 1px; background: currentColor; }
