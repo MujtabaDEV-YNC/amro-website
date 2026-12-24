@@ -153,11 +153,12 @@
     var sec = $('.ch-about'); if (!sec) return;
     $$('[data-count]', sec).forEach(function (el) {
       var to = parseInt(el.getAttribute('data-count'), 10), plain = el.hasAttribute('data-plain'), done = false;
+      function fmt(v) { return plain ? String(v) : v.toLocaleString('en-US'); }
       if (!reduced) el.textContent = plain ? '1990' : '0';
       inView(el, function (on) {
-        if (!on || done) return; done = true; if (reduced) { el.textContent = to; return; }
+        if (!on || done) return; done = true; if (reduced) { el.textContent = fmt(to); return; }
         var from = plain ? 1990 : 0, t0 = performance.now(), D = plain ? 1600 : 1800;
-        (function f(now) { var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 4); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+        (function f(now) { var k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 4); el.textContent = fmt(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(f); })(t0);
       });
     });
     var tl = $('[data-timeline]', sec), items = $$('li', tl), figs = $$('[data-par]', sec);
@@ -171,62 +172,60 @@
   }
 
   // ------------------------------------------------------------- 10 presence map
-  // Coastline of the Gulf, Arabian Sea and Red Sea as one water polygon (lon, lat). Accuracy is regional, for a dot-matrix overview.
-  var SEA = [[48.0,30.05],[47.95,29.55],[48.1,29.3],[48.4,28.55],[48.85,27.6],[49.55,27.1],[49.95,26.75],[50.15,26.35],[50.2,25.95],[50.45,25.5],[50.6,25.0],[50.8,24.75],
-    [50.85,25.0],[50.75,25.5],[51.0,26.0],[51.25,26.15],[51.55,25.9],[51.6,25.3],[51.55,24.95],[51.45,24.6],[51.6,24.25],[52.0,24.05],[52.6,24.2],[53.1,24.1],[53.6,24.05],
-    [54.0,24.15],[54.4,24.45],[54.7,24.75],[55.1,25.05],[55.35,25.3],[55.6,25.55],[55.95,25.8],[56.1,26.05],[56.25,26.3],[56.4,26.38],[56.35,26.2],[56.27,25.62],[56.35,25.12],
-    [56.36,25.0],[56.75,24.37],[57.9,23.7],[58.6,23.62],[58.9,23.25],[59.55,22.57],[59.8,22.5],[59.5,22.0],[58.8,20.6],[58.7,20.3],[57.85,18.95],[56.6,18.0],[55.4,17.6],
-    [54.1,17.0],[53.1,16.65],[52.2,15.6],[49.1,14.5],[47.5,13.6],[45.5,13.0],[45.0,12.8],[43.5,12.7],[43.25,13.3],[42.95,14.8],[42.7,15.7],[42.55,16.9],[41.7,18.0],[40.8,19.4],
-    [40.2,20.2],[39.15,21.5],[39.0,22.8],[38.5,23.6],[38.05,24.1],[37.25,25.0],[36.45,26.25],[35.7,27.35],[35.2,28.05],[34.9,28.6],[35.0,29.5],[34.9,29.5],[34.65,28.9],
-    [34.45,28.2],[34.3,27.9],[33.8,27.25],[34.9,25.07],[35.48,23.95],[36.6,22.2],[37.22,19.6],[37.33,19.1],[38.4,18.0],[39.45,15.6],[40.2,15.0],[42.75,13.0],[43.3,12.45],
-    [43.15,11.6],[45.0,10.45],[47.5,11.1],[49.2,11.3],[51.27,11.83],[51.3,10.0],[63.5,10.0],[63.5,25.1],[62.3,25.1],[61.6,25.2],[60.6,25.3],[59.5,25.4],[57.77,25.65],
-    [57.3,25.9],[57.0,26.8],[56.27,27.18],[55.6,26.85],[54.88,26.56],[54.2,26.7],[53.4,27.0],[52.6,27.4],[51.4,27.9],[50.83,28.97],[50.4,29.6],[50.1,30.1],[49.6,30.0],[48.6,29.95]];
-  var ISLANDS = [[[50.45,26.25],[50.65,26.25],[50.62,25.8],[50.45,25.85]]];   // Bahrain
-  var LABELS = [['UAE', 23.5, 54.2], ['OMAN', 20.6, 56.6], ['SAUDI ARABIA', 23.6, 45.0], ['QATAR', 25.0, 51.0], ['IRAN', 29.4, 55.5], ['YEMEN', 15.6, 47.0]];
-  function inside(x, y, poly) { var c = false; for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) { var a = poly[i], b = poly[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+  // Land mask (Natural Earth 1:50m land, public domain) rasterised at 0.4° over lon -5–90, lat -25–56.
+  // Bit i = row-major cell (row 0 = north). Drawn as a dot matrix; accuracy is regional.
+  var MASK = { W: 238, H: 203, R: 0.4, lon0: -5, lat1: 56, bits: null, b64: 'fwAAAB7uAAD+//////////////////////////+/fwAAAN8ZAAD/////////////////////////////HwAAwMkAAMD////////////////////////////DDwAA4AAAHv/////////////////////////////wDwAA+Djw/////////////////////////////z/4AwAA/5///////////////////////////////y/+AQD///////////////////////////////////t/APj///////////////////////////////////z/Af//////////////////////////////////P/9/4P////////////////////////////////////8H/P//////////////////////////////////g/8A/v///////////////////////////////////n/+////////////////////////////////////g8D///////////////////////////////////8PAPD///////////////////////////////////8DAP////////////////////////////////////8A4////////////////////////////////////z+A/////////////////////////////////////+/3//////////////////////////////////////P///////////////////////////////////////j/////////////////////////////////////P/D/////////////////////////////////////D/j//////////////z/8/////P//////////////A/z///////////+P/+D///8H+P//////////////APz////////////xH/D//38A/v////////////8/AP///////////z/AA/7//weA//////////////8PgP///3/8/////wf8mf//fwDo//////////////8D+P///z/2/////wF8+P//D8D///////////////8A/v///wf8////HwAD+P//Aez//////////////z+A//9//AP/////AwAA8P//Afz//////////////w/g//8P/AH/////AAAA+P//AP/////////////////8/3gA/gH+//8fAAAA+P8fgP//////////////////DwCAf4D///8DAAAA+P8HwP//////////////////AwDCPwD///8AAAAA/P8DwP//////////////////AMDAHwD//z8AAAAA/v8B8P////////////////8/ADDgf4D//x8AfwCA//8A5P////////////////8DAADgH+D//w/wfwDw/38A8f///////////////x8AAAbgP/j///z//7n//z8A+P///////////////wMA4AHAP/4PCP7//////x/g////////////////fwAAcADwmH8A/////////wP8////////////////DwgAHAAwwD/A/////////wD8////////////////AwYABwAc4A/g////////P4D/////////////////AABgAAAG4Af0////////B4D///////////////8/AAAAAMAA+Af9////////AeD///////////////8HAAAAABCAyKH///////9/APj///////////////8BAAAA/AFAT6D///////8fAP7//////////////w8AAAAAPACAJeD///////8/gP///////////////wMAQOIAHADAIOD///////8fwP//////////////AQD8//8AAAAQQODxg/////////////////////8/APj//x8AAAAAABF48P////////////////////8PgP///wcAAAAAEAAA/P////////////////////8D+P///wMAAAAWAAAI/////////////////////////////wAAAAAMAODD////////////////////////////HwAAAAAAAADw////////////////////////////AwAAAAAAAAD8////////////////////////////AgAAAAAAAID/////////////////////////////AAAAAAAAAOD/////////////////////////////AAAAAAAAAPz/////////////////////////////DwDwAwAAAP//////////////////////////////HwD+AQAAwP//////////////////////////////B8D/BwAA+P//////////////////////////////A+D/P8AD////////////////////////////////H/j///z/////////////////////////////////H///////////////////////////////////////////////////f/3/////////////////////////////////////B/////////////////////////////////v/////gP///////////////////////////////97///9/wP//////////////////////////////f/////8/8P//////////////////////////////v/////8P+P//////////////////////////////D/7///8H+P//////////////////////////////B/////8D/P//////////////////////////////wf////8B/Pj/////////////////////////////4P////8ACP7///////////////////////////8/8P///z8AoP////////////////////////////8f/P///08AxP////////////////////////////8H/v///x+AAfz/+f////////////////////////8D/////wVwAAAA/v/////////////////////////A/////wE+AAAA/v///////////////////////3/g/////8AfAACA/////////////////////////x/w//////8fAACA/////////////////////////wf4//////8/AADA/////////////////////////wP8//////8PAADg/v///////////////////////wH///////8HAADA/////////////////////////8D///////8DAAD+/f//////////////////////f/D//////38AAAB//////7/3////////////////H/z//////x8AAIDf/////wP8////////////////B/7//////wMAAMDj/////wD/////////////////g///////fwAAAAD4////P8D///////////////9/gP//////BwAAAAD/////B/D///////////////8/wP//////AQAAAMD///9/APz///////////////8P4P////9/AAAAAPD///8HAP////////////////8D+P////8fAAAAAPj///8AwP////////////////8B/P////8AAAAAAP7//x8A8P////////////////8A/////z8AAAAAgP///wMA/P///////////////3+A/////wEAAAAA4P//fwAA/////////////////z/A////fwAAAAAA+P//DwDA/////////////////w/g////CwAAAAAA/P//AADw/////////////////wP4//8fAAAAAAAA//8/AAD8/////////////////wH8//8BAAAAAADA//8DAAD/////////////////f4H//38AAAAAAADg/z8AAMD/////////////////P+D//w8AAAAAAAD4/wcAAPD/////////////////H/D/fwAAAAAAAAD8/wEAAPz/////////////////H/z/AwAAAAAAAAD/fwAAAP//////////////////D/9/AAAAAAAAAID/HwAAwP//////////////////h/8BAAAAAAAAAOD/BwAA8P//////////////////4wcAAAAAAAAAAPj/AQAA/P//////////////////eQAAAAAAAAAAAP5/AAAA////////////////////AAAADAAAAAAAAP8fAADA//////////////////9/AAAAAAAAAAAAwP8DAADw//////////////////8PAIABAAAAAAAA4P8AAAD8//////////////////8HADwAAAAAAAAA8D8AAAD///////////////////8D/A8AAAAAAAAA/A8AAMD////////////////////x/wMAAAAAAAAA/gMAAPD//////////////////////wAAAAAAAACAfwAAAPz/////////////////////PwAAAAAAAADgTwAAAP//////////////////////DwAAAAAAAAD4IwAAwP//////////////////////AQAAAAAAAAA8HAAA8P////////////////////8/AAAAAAAAAAAODwAA/P////////////////////8PAAAAAAAAAADBAwAA//////////////////////8BAAAAAAAAAADwAQDA/////////////////////38AAAAAAAAAAAB8AADw/////////////////////w8AAAAAAAAAAAAfAAD8/////////////////////wEAAAAAAAAAAMAHAAD//wD/////////////////fwAAAAAAAAAAAOAAAMD/H4D/////////////////HwAAAAAAAAAAAAAAAPB/AMD/////////////////AwAAAAAAAAAAAAAAAAAHAPD///////////////9/AAAAAAAAAAAAAAAAAAAAAJj9//////////////8fAAAAAAAAAAAAAAAAAAAAAAD+//////////////8DAAAAAAAAAAAAAAAAAAAAAAD//////////////38AAAAAAAAAAAAAAAAAAAAAAID//////////////w8AAAAAAAAAAAAAAAAAAAAAAOD//////////////wEAAAAAAAAAAAAAAAAAAAAAAPj/////////////PwAAAAAAAAAAAAAAAAAAAAAAAP7/////////////BwAAAAAAAAAAAAAAAAAAAAAAgP////////////9/AAAAAAAAAAAAAAAAAAAAAAAA8P////////////8HAAAAAAAAAAAAAAAAAAAAAAAA/P////////////8AAAAAAAAAAAAAAAAAAAAAAAAA/v///////////x8AAAAAAAAAAAAAAAAAAAAAAACA/////////////wMAAAAAAAAAAAAAAAAAAAAAAADw////////////fwAAAAAAAAAAAAAAAAAAAAAAAAD+////////////DwAAAAAAAAAAAAAAAAAAAAAAAID/////////////AQAAAAAAAAAAAAAAAAAAAAAAAMD///////////9/AAAAAAAAAAAAAAAAAAAAAAAAAPD///////////8PAAAAAAAAAAAAAAAAAAAAAAAAAPz///////////8BAAAAAAAAAAAAAAAAAAAAAAAAAP7//////////x8AAAAAAAAAAAAAAAAAAAAAAAAAAP///////////wcAAAAAAAAAAAAAAAAAAAAAAAAAgP///////////wAAAAAAAAAAAAAAAAAAAAAAAAAAwP//////////PwAAAAAAAAAAAAAAAAAAAAAAAAAA4P//////////DwAAAAAAAAAAAAAAAAAAAAAAAAAA8P//////////AQAAAAAAAAAAAAAAAAAAAAAAAAAA+P////////8/AAAAAAAAAAAAAAAAAAAAAAAAAAAA/v////////8PAAAAAAAAAAAAAAAAAAAAAAAAAACA//////////8DAAAAAAAAAAAAAAAAAAAAAAAAAADg//////////8BAAAAAAAAAAAAAAAAAAAAAAAAAADw/////////z8AAAAAAAAAAAAAAAAAAAAAAAAAAAD4/////////x8AAAAAAAAAAAAAAAAAAAAAAAAAAAD+/////////wcAAAAAAAAAAAAAAAAAAAAAAAAAAID//////////wEAAAAAAAAAAAAAAAAAAAAAAAAAAMD/////////fwAAAAAAAAAAAAAAAAAAAAAAAAAAAPD/////////HwAAAAAAAAAAAAAAAAAAAAAAAAAAAP7/////////BwAAAAAAAAAAAAAAAAAAAAAAAAAAgP//////////AwAAAAAAAAAAAAAAAAAAAAAAAAAAwP//////////AAAAAAAAAAAAAAAAAAAAAAAAAAAA8P////////9/AAAAAAAAAAAAAAAAAAAAAAAAAAAA+P////////8/AAAAAAAAAAAAAAAAAAAAAAAAAAAA/v////////8PAAAAAAAAAAAAAAAAAAAAAAAAAACA//////////8DAAAAAAAAAAAAAAAAAAAAAAAAAADg//////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAD4/////////z+AAAgAAAAAAAAAAAAAAAAAAAAAAAD//////////w8AAAYAAAAAAAAAAAAAAAAAAAAAAOD//////////wMAgAEAAAAAAAAAAAAAAAAAAAAAAPz//////////wAA8AAAAAAAAAAAAAAAAAAAAAAAAP//////////PwAAPwAAAAAAAAAAAAAAAAAAAAAA4P//////////DwDADwAAAAAAAAAAAAAAAAAAAAAA+P//////////BwDwAwAAAAAAAAAAAAAAAAAAAAAA/v//////////AAD+AAAAAAAAAAAAAAAAAAAAAACA//////////8/AOB/AAAAAAAAAAAAAAAAAAAAAADw//////////8HAP4HAAAAAAAAAAAAAAAAAAAAAAD8//////////8B8P8BAAAAAAAAAAAAAAAAAAAAAAD//////////x8A/H8AAAAAAAAAAAAAAAAAAAAAAMD//////////wOA/w8AAAAAAAAAAAAAAAAAAAAAAPD/////////HwDw/wMAAAAAAAAAAAAAAAAAAAAAAPz/////////AQD4/wAAAAAAAAAAAAAAAAAAAAAAAP////////9/AAD+PwAAAAAAAAAAAAAAAAAAAAAAgP////////8PAID/DwAAAAAAAAAAAAAAAAAAAAAAwP////////8AAOD/AQAAAAAAAAAAAAAAAAAAAAAA8P///////x8AAPB/AAAAAAAAAAAAAAAAAAAAAAAA+P///////wEAAPwfAAAAAAAAAAAAAAAAAAAAAAAA/v//////fwAAgP8DAAABAAAAAAAAAAAAAAAAAAAA////////PwAA4P8AAAAAAAAAAAAAAAAAAAAAAADA////////DwAA/D8AgAAAAAAAAAAAAAAAAAAAAADg////////AwCA/wcAAAAAAAAAAAAAAAAAAAAAAADw////////AQDg/wEAAAAAAAAAAAAAAAAAAAAAAAD8//////9/AAD4fwAAAAAAAAAAAAAAAAAAAAAAAAD+//////8fAAD+DwAAAAAAAAAAAAAAAAAAAAAAAID///////8HAID/AwAAAAAAAAAAAAAAAAAAAAAAAOD///////8BAMD/AAAAAAAAAAAAAAAAAAAAAAAAAPj//////38AAPAfAAAAAAAAAAAAAAAAAAAAAAAAAP7//////x8AAPwHAAAAAAAAAAAAAAAAAAAAAAAAgP///////wMAAP8BAAAAAAAAAAAAAAAAAAAAAAAAwP//////PwAAgD8AAAAAAAAAAAAAAAAAAA==' };
+  function isLand(lon, lat) {
+    if (!MASK.bits) { var bin = global.atob(MASK.b64), u = new Uint8Array(bin.length); for (var q = 0; q < bin.length; q++) u[q] = bin.charCodeAt(q); MASK.bits = u; }
+    var c = Math.floor((lon - MASK.lon0) / MASK.R), r = Math.floor((MASK.lat1 - lat) / MASK.R);
+    if (c < 0 || r < 0 || c >= MASK.W || r >= MASK.H) return false;
+    var i = r * MASK.W + c; return (MASK.bits[i >> 3] >> (i & 7)) & 1;
+  }
   function presence() {
     var sec = $('.ch-map'); if (!sec) return;
     var stage = $('[data-map]', sec), cv = $('[data-map-canvas]', sec), ctx = cv.getContext('2d'), pins = $$('[data-pin]', sec);
-    var B = { lon0: 33.8, lon1: 62.2, lat0: 12.2, lat1: 31.2 }, CL = Math.cos(22 * Math.PI / 180), W = 0, H = 0, dpr = 1, dots = [], t0 = null, sel = 0;
+    var B = { lon0: -5, lon1: 90, lat0: -25, lat1: 56 }, CL = Math.cos(18 * Math.PI / 180), W = 0, H = 0, dpr = 1, dots = [], t0 = null, sel = 0;
     var hq = pins[0];
     function proj(lon, lat) { return [(lon - B.lon0) / (B.lon1 - B.lon0) * W, (B.lat1 - lat) / (B.lat1 - B.lat0) * H]; }
     function layout() {
       W = stage.clientWidth; H = Math.round(W * ((B.lat1 - B.lat0) / ((B.lon1 - B.lon0) * CL))); stage.style.height = H + 'px';
       dpr = Math.min(2, global.devicePixelRatio || 1); cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px';
-      var step = W < 600 ? 0.36 : 0.26; dots = [];
+      var step = W < 600 ? 1.25 : 0.8; dots = [];
       var hqLL = [parseFloat(hq.getAttribute('data-lon')), parseFloat(hq.getAttribute('data-lat'))];
-      for (var lat = B.lat1; lat > B.lat0; lat -= step) for (var lon = B.lon0; lon < B.lon1; lon += step / CL * 0.86) {
-        var land = !inside(lon, lat, SEA) || ISLANDS.some(function (p) { return inside(lon, lat, p); });
-        if (!land) continue; var p = proj(lon, lat), d = Math.hypot(lon - hqLL[0], lat - hqLL[1]);
-        dots.push([p[0], p[1], d, clamp(1 - d / 3.2, 0, 1)]);
+      for (var lat = B.lat1 - step / 2; lat > B.lat0; lat -= step) for (var lon = B.lon0 + step / 2; lon < B.lon1; lon += step / CL * 0.86) {
+        if (!isLand(lon, lat)) continue; var p = proj(lon, lat), d = Math.hypot(lon - hqLL[0], lat - hqLL[1]);
+        dots.push([p[0], p[1], d, clamp(1 - d / 14, 0, 1)]);
       }
       pins.forEach(function (b) { var p = proj(parseFloat(b.getAttribute('data-lon')), parseFloat(b.getAttribute('data-lat'))); b.style.left = p[0] + 'px'; b.style.top = p[1] + 'px'; b.__p = p; });
     }
     function draw(now) {
       var k = t0 == null ? 0 : reduced ? 99 : (now - t0) / 1000;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      var r = Math.max(1.5, W / 560);
+      var r = Math.max(1.3, W / 620);
       for (var i = 0; i < dots.length; i++) {
-        var d = dots[i], a = clamp((k * 14 - d[2]) / 3, 0, 1); if (a <= 0) continue;
-        var g = d[3]; ctx.fillStyle = 'rgba(' + Math.round(170 - 23 * g) + ',' + Math.round(198 + 32 * g) + ',' + Math.round(218 + 5 * g) + ',' + ((0.4 + 0.42 * g) * a) + ')';
+        var d = dots[i], a = clamp((k * 50 - d[2]) / 10, 0, 1); if (a <= 0) continue;
+        var g = d[3]; ctx.fillStyle = 'rgba(' + Math.round(170 - 23 * g) + ',' + Math.round(198 + 32 * g) + ',' + Math.round(218 + 5 * g) + ',' + ((0.34 + 0.48 * g) * a) + ')';
         ctx.beginPath(); ctx.arc(d[0], d[1], r * 0.62, 0, 6.283); ctx.fill();
       }
-      ctx.font = '600 ' + Math.max(9, W / 95) + 'px Inter, system-ui, sans-serif'; ctx.textAlign = 'center';
-      LABELS.forEach(function (l) { var p = proj(l[2], l[1]); ctx.fillStyle = 'rgba(200,220,235,' + (0.32 * clamp(k - 0.8, 0, 1)) + ')'; ctx.fillText(l[0].split('').join(String.fromCharCode(8202)), p[0], p[1]); });
       var hp = hq.__p;
       pins.forEach(function (b, i) {
-        if (!i) return; var on = clamp((k - 1.0 - i * 0.22) / 0.9, 0, 1); if (on <= 0) return;
-        var p = b.__p, mx = (hp[0] + p[0]) / 2, my = (hp[1] + p[1]) / 2 - Math.hypot(p[0] - hp[0], p[1] - hp[1]) * 0.22;
-        ctx.strokeStyle = i === sel ? 'rgba(242,194,48,.85)' : 'rgba(79,216,207,.5)'; ctx.lineWidth = i === sel ? 1.6 : 1;
+        if (!i) return; var on = clamp((k - 0.9 - i * 0.14) / 0.9, 0, 1); if (on <= 0) return;
+        var p = b.__p, dx = p[0] - hp[0], dy = p[1] - hp[1], L = Math.hypot(dx, dy) || 1, bend = L * 0.18,
+          mx = (hp[0] + p[0]) / 2 + dy / L * bend * (dx < 0 ? 1 : -1), my = (hp[1] + p[1]) / 2 - Math.abs(dx / L) * bend;
+        if (b.classList.contains('pin--region')) {   // regions: a soft dashed area, not a point
+          ctx.save(); ctx.setLineDash([3, 4]); ctx.strokeStyle = 'rgba(147,230,223,' + (0.45 * on) + ')'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(p[0], p[1], Math.max(18, W / 22), 0, 6.283); ctx.stroke(); ctx.restore();
+        }
+        ctx.strokeStyle = i === sel ? 'rgba(242,194,48,.9)' : 'rgba(79,216,207,.55)'; ctx.lineWidth = i === sel ? 1.7 : 1.05;
         ctx.beginPath(); ctx.moveTo(hp[0], hp[1]);
-        var N = 40; for (var s = 1; s <= N * on; s++) { var u = s / N, x = (1 - u) * (1 - u) * hp[0] + 2 * (1 - u) * u * mx + u * u * p[0], y = (1 - u) * (1 - u) * hp[1] + 2 * (1 - u) * u * my + u * u * p[1]; ctx.lineTo(x, y); }
+        var N = 48; for (var s = 1; s <= N * on; s++) { var u = s / N, x = (1 - u) * (1 - u) * hp[0] + 2 * (1 - u) * u * mx + u * u * p[0], y = (1 - u) * (1 - u) * hp[1] + 2 * (1 - u) * u * my + u * u * p[1]; ctx.lineTo(x, y); }
         ctx.stroke();
         if (on >= 1 && !reduced) {   // a single travelling pulse per link
-          var u2 = ((k * 0.35 + i * 0.17) % 1), x2 = (1 - u2) * (1 - u2) * hp[0] + 2 * (1 - u2) * u2 * mx + u2 * u2 * p[0], y2 = (1 - u2) * (1 - u2) * hp[1] + 2 * (1 - u2) * u2 * my + u2 * u2 * p[1];
+          var u2 = ((k * 0.3 + i * 0.13) % 1), x2 = (1 - u2) * (1 - u2) * hp[0] + 2 * (1 - u2) * u2 * mx + u2 * u2 * p[0], y2 = (1 - u2) * (1 - u2) * hp[1] + 2 * (1 - u2) * u2 * my + u2 * u2 * p[1];
           ctx.fillStyle = 'rgba(201,251,246,' + (0.8 * Math.sin(Math.PI * u2)) + ')'; ctx.beginPath(); ctx.arc(x2, y2, 1.8, 0, 6.283); ctx.fill();
         }
       });
-      pins.forEach(function (b, i) { b.classList.toggle('is-in', k > 0.6 + i * 0.22); });
+      pins.forEach(function (b, i) { b.classList.toggle('is-in', k > 0.5 + i * 0.14); });
       if (visible) requestAnimationFrame(draw);
     }
     var visible = false;

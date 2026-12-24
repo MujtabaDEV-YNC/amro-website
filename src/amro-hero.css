@@ -656,3 +656,95 @@
 .svc-opt[aria-expanded="true"] span { max-height: 120px; opacity: 1; margin-top: 8px; }
 @media (max-width: 1100px) { .ch-svc__wrap { grid-template-columns: 1fr; gap: 24px; } .ch-svc__media { position: sticky; top: 64px; z-index: 4; height: 34vh; order: -1; box-shadow: 0 18px 30px -18px #000; } .svc-empty__n { font-size: 64px !important; } .svc-empty { padding: 22px; } }
 @media (prefers-reduced-motion: reduce) { .svc-img, .svc-img img, .svc-opt span { transition: none; } }
+
+/* ================================================================= client handoff changes (Dec 2026) */
+/* header: dropdowns also open on click / tap (not only hover) */
+.amro-nav li.is-open .amro-menu { opacity: 1; visibility: visible; transform: none; }
+.amro-nav li.is-open button { color: #fff; } .amro-nav li.is-open button::after { transform: scaleX(1); }
+.amro-drawer .drawer-group > span { display: block; color: var(--ink-3); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.amro-drawer .drawer-group ul { margin-top: 6px; } .amro-drawer .drawer-group li { padding: 10px 0 10px 14px; font-size: 15px; border-bottom: 0; }
+
+/* 03 marine infrastructure: plain vertical stack, no pinning, no sideways movement */
+.ch-infra { height: auto; padding: clamp(90px, 13vh, 150px) 0 clamp(60px, 9vh, 110px); }
+.ch-infra__pin { position: static; height: auto; overflow: visible; display: block; padding-top: 0; }
+.ch-infra__head { max-width: 1500px; margin: 0 auto; }
+.track.track--stack { flex-direction: column; align-items: stretch; width: auto; max-width: 1500px; margin: 0 auto; gap: clamp(56px, 9vh, 110px); padding: clamp(40px, 7vh, 80px) var(--pad) 0; transform: none !important; will-change: auto; }
+.track--stack .pn { height: clamp(320px, 52vh, 560px); width: auto; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important; padding-right: 0; }
+.track--stack .pn .pn__media { width: auto !important; order: 1; } .track--stack .pn .pn__text { width: auto; max-width: 440px; order: 2; }
+.track--stack .pn:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) !important; }
+.track--stack .pn:nth-child(even) .pn__media { order: 2; } .track--stack .pn:nth-child(even) .pn__text { order: 1; justify-self: end; }
+
+/* 04 environmental: protection row under the monitoring mosaic */
+.protect { max-width: 1500px; margin: clamp(60px, 10vh, 110px) auto 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(28px, 4vw, 70px); align-items: center; }
+.protect__text span { display: block; font: 600 12px/1 var(--font); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan-300); margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid rgba(147, 230, 223, .25); }
+.protect__text h3 { margin: 0 0 12px; font: 600 clamp(24px, 2vw, 36px)/1.1 var(--display); color: #fff; letter-spacing: -.02em; }
+.protect__text p { margin: 0; color: var(--ink-3); max-width: 46ch; }
+.protect__media { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 14px; height: clamp(240px, 38vh, 420px); }
+.protect__media img { width: 100%; height: 100%; object-fit: cover; border-radius: 3px; }
+
+/* 05 connected intelligence: two separate offerings + Command, Control & Act */
+.offers { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 22px; }
+.offers > div { padding: 14px 14px 12px; border: 1px solid rgba(147, 230, 223, .2); border-radius: 4px; font: 400 13px/1.45 var(--font); color: var(--ink-3); background: rgba(4, 18, 31, .35); }
+.offers small { display: block; font: 600 10px/1 var(--font); letter-spacing: .18em; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px; }
+.offers b { display: block; font: 600 14.5px/1.25 var(--font); color: #fff; margin-bottom: 4px; }
+.cca { display: flex; align-items: center; gap: 10px; margin: 16px 0 0 !important; font: 600 12px/1 var(--font) !important; letter-spacing: .2em; text-transform: uppercase; color: var(--cyan-300) !important; }
+.cca i { flex: 0 0 22px; height: 1px; background: rgba(147, 230, 223, .5); }
+.offers-note { margin: 10px 0 0 !important; font-size: 12.5px !important; color: var(--ink-3) !important; }
+.ch-intel .caps { margin-top: 18px; } .ch-intel .caps li { padding: 10px 0; }
+
+/* 09 about: five stats, division lists */
+.about-stats { grid-template-columns: repeat(5, 1fr); }
+.div-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 22px; }
+.div-list li { position: relative; padding-left: 14px; font-size: 14.5px; color: var(--ink-2); }
+.div-list li::before { content: ""; position: absolute; left: 0; top: .6em; width: 5px; height: 5px; border-radius: 50%; background: var(--cyan-300); }
+
+/* 10 presence map: every destination always labelled */
+.pin span { opacity: 1; }
+.pin--l span { left: auto; right: 100%; bottom: auto; top: 50%; transform: translate(-2px, -50%); }
+.pin--r span { left: 100%; bottom: auto; top: 50%; transform: translate(2px, -50%); }
+.pin--b span { bottom: auto; top: 100%; transform: translate(-50%, 4px); }
+.pin--c span { bottom: auto; top: 50%; transform: translate(-50%, -50%); background: rgba(4, 18, 31, .55); color: #fff; letter-spacing: .14em; text-transform: uppercase; font-size: 11.5px; }
+.pin--region i { display: none; }
+.pin.is-hq span { color: var(--yellow); font-size: 12.5px; }
+.pin.is-sel span { color: #fff; background: rgba(4, 18, 31, .9); }
+
+/* 11 partners: three capability cards + turnkey chain */
+.part-auth--3 { grid-template-columns: repeat(3, 1fr); margin-top: clamp(50px, 8vh, 84px); }
+.part-turnkey { max-width: 1500px; margin: clamp(44px, 7vh, 72px) auto 0; padding: 0 var(--pad); }
+.part-turnkey__lead { font: 600 clamp(17px, 1.3vw, 21px)/1.35 var(--display) !important; color: var(--navy-900) !important; max-width: 60ch !important; margin-bottom: 18px !important; }
+.part-turnkey ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; counter-reset: tk; }
+.part-turnkey li { counter-increment: tk; padding: 12px 18px; border: 1px solid rgba(7, 28, 48, .16); border-radius: 3px; background: #fff; font: 600 14px/1 var(--font); color: var(--navy-900); }
+.part-turnkey li::before { content: "0" counter(tk); margin-right: 10px; font-size: 11px; letter-spacing: .14em; color: var(--ocean-600); }
+
+/* trusted-by strip: optional logo above each client name (add <img class="logo"> inside the <li>) */
+.amro-trust li { display: inline-flex; flex-direction: column; align-items: center; gap: 10px; }
+.amro-trust li img.logo { height: 40px; width: auto; max-width: 140px; object-fit: contain; }
+
+@media (max-width: 1100px) {
+  .about-stats { grid-template-columns: repeat(3, 1fr); row-gap: 30px; } .about-stats div:nth-child(4) { padding-left: 0; border-left: 0; }
+  .offers { grid-template-columns: 1fr; gap: 8px; } .offers > div { padding: 10px 12px; }
+}
+@media (max-width: 900px) {
+  .track--stack .pn, .track--stack .pn:nth-child(even) { height: auto; grid-template-columns: 1fr !important; }
+  .track--stack .pn .pn__media, .track--stack .pn:nth-child(even) .pn__media { order: -1; height: 44vh; }
+  .track--stack .pn:nth-child(even) .pn__text { justify-self: start; }
+  .protect { grid-template-columns: minmax(0, 1fr); } .protect__media { height: 34vh; }
+  .part-auth--3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .ch-infra { height: auto; }
+  .track--stack .pn { width: auto; } .track--stack .pn .pn__media { width: auto !important; height: 40vh; } .track--stack .pn__text { width: auto; }
+  .about-stats { grid-template-columns: repeat(2, 1fr); } .about-stats div:nth-child(3), .about-stats div:nth-child(5) { padding-left: 0; border-left: 0; } .about-stats div:nth-child(4) { padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, .1); }
+  .div-list { grid-template-columns: 1fr; }
+  .ch-intel .offers-note, .ch-intel .sw { display: none; }
+  .pin span, .pin.is-hq span, .pin.is-sel span { display: block; font-size: 9.5px; padding: 3px 5px; }
+  .pin--c span { font-size: 9.5px; }
+}
+.ch-news .news-intro { margin: 0 0 14px; font-size: 14.5px; color: var(--ink-3); }
+.ch-news .news-feature p:not(.news-meta) { color: var(--ink-3); }
+@media (max-height: 900px) and (min-width: 901px) {
+  .ch-intel .caps { display: none; }
+  .ch-intel h2 { font-size: clamp(26px, 2.3vw, 40px); }
+  .ch-intel__pin { padding-top: 72px; }
+}
+@media (max-width: 760px) { .ch .kicker { white-space: normal; line-height: 1.5; } }
