@@ -673,7 +673,10 @@ html, body { margin: 0; background: #04121f; }
 @media (prefers-reduced-motion: reduce) { .svc-img, .svc-img img, .svc-opt span { transition: none; } }
 
 .amro-site { --amro-logo: url("static/img/amro-logo-white.png"); }
+/* ?embed=1 : page is shown inside another site (e.g. Odoo iframe) that has its own navbar */
+.amro-embed .amro-header, .amro-embed .amro-drawer { display: none !important; }
 </style>
+<script>if (/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.classList.add('amro-embed');</script>
 </head>
 <body>
 <div class="amro-site" id="amro-site">
