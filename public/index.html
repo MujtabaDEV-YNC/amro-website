@@ -76,14 +76,14 @@ html, body { margin: 0; background: #04121f; }
 /* hero copy — positioned in the panorama's open sky, between the rig and the port cranes */
 .amro-copy { position: absolute; z-index: 5; left: max(var(--pad), calc(var(--ix0) + var(--is) * 372px)); top: max(var(--copy-min, 96px), calc(var(--iy0) + var(--is) * 140px));
   width: calc(var(--is) * 440px); min-width: 340px; will-change: transform, opacity; }
-.amro-eyebrow { margin: 0 0 calc(var(--is) * 20px); display: flex; align-items: center; gap: 14px; font: 500 max(11px, calc(var(--is) * 10px))/1 var(--font); letter-spacing: .26em; text-transform: uppercase; color: var(--cyan-300); }
+.amro-eyebrow { margin: 0 0 calc(var(--is) * 18px); display: flex; align-items: center; gap: 14px; font: 500 max(11px, calc(var(--is) * 10px))/1 var(--font); letter-spacing: .26em; text-transform: uppercase; color: var(--cyan-300); }
 .amro-eyebrow::before { content: ""; width: 32px; height: 1px; background: currentColor; }
-.amro-h1 { margin: 0; font: 600 max(36px, calc(var(--is) * 49px))/1.02 var(--display); letter-spacing: -.03em; color: #fff; text-shadow: 0 2px 30px rgba(4, 18, 31, .35); }
+.amro-h1 { margin: 0; font: 600 max(33px, calc(var(--is) * 44px))/1.02 var(--display); letter-spacing: -.03em; color: #fff; text-shadow: 0 2px 30px rgba(4, 18, 31, .35); }
 .amro-h1 .l { display: block; overflow: hidden; padding-bottom: .05em; } .amro-h1 .l > span { display: inline-block; }
-.amro-lead { margin: calc(var(--is) * 20px) 0 0; max-width: 34em; font: 400 max(14.5px, calc(var(--is) * 13.6px))/1.6 var(--font); color: var(--ink-2); text-shadow: 0 1px 18px rgba(4, 18, 31, .5); }
-.amro-actions { display: flex; gap: 10px; margin-top: calc(var(--is) * 30px); flex-wrap: nowrap; }
-.amro-btn { display: inline-flex; align-items: center; gap: 12px; height: max(42px, calc(var(--is) * 42px)); padding: 0 max(16px, calc(var(--is) * 20px)); border-radius: 999px; text-decoration: none; cursor: pointer;
-  font: 600 max(13px, calc(var(--is) * 12px))/1 var(--font); letter-spacing: .01em; transition: background-color .3s, color .3s, border-color .3s, transform .4s var(--ease); white-space: nowrap; }
+.amro-lead { margin: calc(var(--is) * 18px) 0 0; max-width: 34em; font: 400 max(14px, calc(var(--is) * 12.6px))/1.6 var(--font); color: var(--ink-2); text-shadow: 0 1px 18px rgba(4, 18, 31, .5); }
+.amro-actions { display: flex; gap: 10px; margin-top: calc(var(--is) * 26px); flex-wrap: nowrap; }
+.amro-btn { display: inline-flex; align-items: center; gap: 12px; height: max(40px, calc(var(--is) * 39px)); padding: 0 max(16px, calc(var(--is) * 19px)); border-radius: 999px; text-decoration: none; cursor: pointer;
+  font: 600 max(13px, calc(var(--is) * 11.4px))/1 var(--font); letter-spacing: .01em; transition: background-color .3s, color .3s, border-color .3s, transform .4s var(--ease); white-space: nowrap; }
 .amro-btn svg { width: 15px; height: 15px; transition: transform .4s var(--ease); } .amro-btn:hover svg { transform: translateX(3px); }
 .amro-btn--light { background: #fff; color: var(--navy-900); } .amro-btn--light:hover { background: var(--cyan-300); }
 .amro-btn--line { color: #fff; border: 1px solid rgba(255, 255, 255, .55); } .amro-btn--line:hover { border-color: #fff; background: rgba(255, 255, 255, .08); }
@@ -769,7 +769,7 @@ html, body { margin: 0; background: #04121f; }
 .amro-site { --amro-logo: url("static/img/amro-logo-white.png"); }
 /* ?embed=1 : page is shown inside another site (e.g. Odoo iframe) that has its own navbar */
 .amro-embed .amro-header, .amro-embed .amro-drawer { display: none !important; }
-.amro-embed .amro-copy { --copy-min: 44px; } /* no AMRO navbar on top: the copy can sit higher, clear of the buoy */
+.amro-embed .amro-copy { --copy-min: 30px; } /* no AMRO navbar on top: the copy can sit higher, clear of the buoy */
 </style>
 <script>if (/[?&]embed(=|&|$)/.test(location.search)) document.documentElement.classList.add('amro-embed');</script>
 </head>
