@@ -1806,7 +1806,7 @@ html, body { margin: 0; background: #04121f; }
     var pm = this.pMesh; gl.useProgram(pm.p); gl.uniformMatrix4fv(pm.u.uVP, false, this.VP); gl.uniform2f(pm.u.uImg, S.W, S.H); gl.uniform1f(pm.u.uTearK, cam.rest > 0.5 ? 0.0 : 9.0); gl.uniform1f(pm.u.uTime, t); gl.uniform1f(pm.u.uSwash, this.reduced ? 0.0 : 1.0);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.texBase); gl.uniform1i(pm.u.uBase, 0);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.texMask); gl.uniform1i(pm.u.uMask, 1);
-    if (!under) { gl.bindVertexArray(this.vaoMesh); gl.drawElements(gl.TRIANGLES, this.meshCount, gl.UNSIGNED_INT, 0); this.drawPlane(); }
+    if (!under) { gl.bindVertexArray(this.vaoMesh); gl.drawElements(gl.TRIANGLES, this.meshCount, gl.UNSIGNED_INT, 0); }
     // PBR models
     gl.useProgram(pp.p); gl.uniform1f(pp.u.uMirror, 0);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.texBase); gl.uniform1i(pp.u.uTex, 3);
@@ -1985,7 +1985,8 @@ html, body { margin: 0; background: #04121f; }
       O1: P(E.add(E.mixv(base.pos, plat, 0.1), [0, 1.2, 0]), plat, 24, 3),
       O2: P(E.add(E.mixv(base.pos, port, 0.06), [0, 1.0, 0]), port, 26, 3),
       D1: (function () { var M = h.byKey.mdb && h.byKey.mdb.pos ? h.byKey.mdb.pos : port; var c = E.add(M, [-5.5, 3.4, 15]); return P(c, E.add(M, [0.6, 0.5, 0]), 32, 5); })(),
-      C1: P(E.add(base.pos, [0, 0.6, -2]), E.mixv(pole, E.add(B, [0, 2, 0]), 0.3), 30, 0),
+      // camera stays at the photo's own viewpoint (turn + zoom only): moving it makes the thin pole tear in the depth mesh
+      C1: P(base.pos, E.mixv(pole, E.add(B, [0, 2, 0]), 0.3), 30, 0),
       W2: P(E.add(base.pos, [0, 0.4, 0]), base.target, 40)
     };
     var i = 0; while (i < STAGES.length - 2 && p > STAGES[i + 1].p) i++;
